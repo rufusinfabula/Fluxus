@@ -23,9 +23,9 @@ nessuna fase copre.
 
 ---
 
-## 1.2.0 — in lavorazione su `dev`
+## 1.2.0
 
-Non ancora rilasciata.
+**Scaricare più registrazioni insieme** (2026-12-18).
 
 - **Scaricare più registrazioni insieme.** Nella lista *Registrazioni*, con
   una o più righe selezionate, la barra in basso ha **Scarica**: si sceglie

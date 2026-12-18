@@ -181,7 +181,7 @@ Com'è stata fatta:
 
 ---
 
-## 1.2 — Scaricare più registrazioni insieme
+## 1.2 — Scaricare più registrazioni insieme — `1.2.0`, fatta il 2026-12-18
 
 Richiesta del 2026-12-18. Dalla lista *Registrazioni* si selezionano più
 registrazioni e si sceglie se scaricare **solo le registrazioni** o **anche
@@ -194,7 +194,7 @@ niente scelta "solo cue". Le registrazioni su un disco scollegato si saltano
 `Fluxus-<data>.zip`. ZIP composto al volo, mai su disco: nessuno spazio
 libero da controllare, niente da pulire.
 
-Fatto su `dev`. Provato sul collaudo (600 MB, segmenti, cue doppi e falliti,
+Provata dall'utente sul collaudo il 2026-12-18. Prove fatte sul collaudo (600 MB, segmenti, cue doppi e falliti,
 scaricamento interrotto a metà) e da riga di comando il percorso ZIP64, con
 la soglia abbassata a 1 MB.
 
