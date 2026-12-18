@@ -9,7 +9,7 @@ angolo che registra da sola, giorno dopo giorno, e a cui si chiede conto dal
 browser. Nessun servizio cloud, nessuna porta aperta verso Internet, nessun
 abbonamento.
 
-> **Stato: `1.2.0` fatta: dalla lista Registrazioni se ne scaricano più insieme in un unico ZIP, con o senza i cue. La versione stabile resta la `1.1.0` (branch `1.1`), con la nuova veste grafica: tre temi, Classico, Glass e Flat, in chiaro e scuro.**
+> **Stato: `1.2.0`, la versione stabile (branch `1.2`): dalla lista Registrazioni se ne scaricano più insieme in un unico ZIP, con o senza i cue. Dalla 1.1 la veste grafica ha tre temi, Classico, Glass e Flat, in chiaro e scuro.**
 > Fluxus registra in produzione ogni giorno, **si installa** con un comando da
 > chi sa usare un terminale, e si può installare due volte sulla stessa
 > macchina senza che le due copie si tocchino. Percorsi e nomi vengono da un

@@ -68,9 +68,10 @@ Chiede quale versione installare:
 ```
 Versioni disponibili:
 
-   1) 1.1   (1.1.0)    ultima, consigliata
-   2) 1.0   (1.0.1)
-   3) 0.4   (0.4.16)
+   1) 1.2   (1.2.0)    ultima, consigliata
+   2) 1.1   (1.1.0)
+   3) 1.0   (1.0.1)
+   4) 0.4   (0.4.16)
 
    t) tutte le versioni
 
