@@ -9,7 +9,7 @@ angolo che registra da sola, giorno dopo giorno, e a cui si chiede conto dal
 browser. Nessun servizio cloud, nessuna porta aperta verso Internet, nessun
 abbonamento.
 
-> **Stato: `1.0.1`, la versione stabile (branch `1.0`). Su `dev` si lavora alla `1.0.2`.**
+> **Stato: `1.0.1`, la versione stabile (branch `1.0`). Su `dev` si lavora alla `1.1.0` (nuova veste grafica).**
 > Fluxus registra in produzione ogni giorno, **si installa** con un comando da
 > chi sa usare un terminale, e si può installare due volte sulla stessa
 > macchina senza che le due copie si tocchino. Percorsi e nomi vengono da un

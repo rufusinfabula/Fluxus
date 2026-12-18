@@ -131,8 +131,8 @@ non collaudato acceso di default.
 - **Installazione su una macchina pulita** — da GitHub, su un sistema appena
   scritto, senza nulla di già presente. Finora l'installer è stato provato
   solo su una macchina che aveva già le dipendenze. **Si farà sulla 1.0 già
-  rilasciata** (scelta del 2026-11-09): eventuali correzioni andranno sul
-  branch `1.0` come `1.0.x`. Da controllare in particolare che
+  rilasciata** (scelta del 2026-11-09): eventuali correzioni usciranno
+  come `1.1.x`, perché dal 2026-12-18 `dev` è sulla 1.1. Da controllare in particolare che
   l'installazione di NetworkManager non disturbi la rete su sistemi che non lo
   usano già (Debian/Ubuntu server).
 
@@ -140,6 +140,45 @@ Sotto la 1.0 valeva la regola "versione = fase". Dalla 1.0 si lavora su
 `dev` e le versioni salgono una dopo l'altra; i branch stabili si spostano solo
 per una decisione esplicita. Vedi la sezione *Versioni, branch e installazione
 da GitHub* delle [note tecniche](NOTE-TECNICHE.md).
+
+---
+
+## 1.1 — Veste grafica
+
+Tre temi dell'interfaccia, ognuno in versione **chiara e scura**:
+
+- **Classico** — la grafica di sempre. Il chiaro resta **identico al pixel** ed
+  è quello di partenza: nessuno si trova la grafica cambiata senza averla
+  scelta. Lo scuro è nuovo.
+- **Glass** — pannelli di vetro sfocati, luci colorate sullo sfondo: lo stesso
+  sistema delle altre applicazioni della famiglia, con il rosso di Fluxus come
+  accento.
+- **Flat** — le forme e i colori del Glass, curve comprese, senza
+  trasparenze, sfocato, luci e riflessi.
+
+Decisioni (2026-12-18):
+
+- **Niente utenti**: resta la password unica facoltativa. La scelta del tema
+  si ricorda **nel browser**, con una chiave separata per ogni istanza, e si
+  applica prima che la pagina si disegni. Nessuna migrazione del database.
+- **Si sceglie da un'icona nella barra in alto**, accanto alle Impostazioni:
+  tema e luce sono due scelte indipendenti, e il cambio è immediato.
+- Il **rosso di Fluxus** resta il colore della registrazione (REC, STOP,
+  registrazione in corso).
+
+In ordine:
+
+1. **Preparazione, senza cambiamenti visibili**: gli stili scritti dentro le
+   pagine passano in classi, i colori di `style.css` in variabili. Il
+   Classico chiaro deve restare identico al pixel: si confrontano le foto delle
+   pagine prima e dopo.
+2. **Selettore del tema** nella barra in alto e foglio del Glass, con il Flat
+   dentro (lo stesso foglio con gli effetti spenti).
+3. **Classico scuro.**
+4. **Pagina per pagina**, ognuna provata nei sei temi. Eccezioni da decidere
+   caso per caso: editor della forma d'onda, anteprima video (pannelli pieni
+   sopra ciò che si muove).
+5. Documentazione: manuale, note tecniche, CHANGELOG.
 
 ---
 

@@ -23,10 +23,13 @@ nessuna fase copre.
 
 ---
 
-## 1.0.2 — in lavorazione su `dev`
+## 1.1.0 — in lavorazione su `dev`
 
-Non ancora rilasciata: qui si raccoglie ciò che cambia dopo la 1.0.1. La
-versione stabile è la 1.0.1, sul branch `1.0`.
+Non ancora rilasciata. La 1.1 cambia la veste grafica: tre temi
+dell'interfaccia — Classico, Glass e Flat — ognuno in versione chiara e scura,
+scelti da un'icona nella barra in alto e ricordati dal browser. Il Classico
+chiaro, la grafica di sempre, resta quello di partenza. La versione stabile è
+la 1.0.1, sul branch `1.0`.
 
 ## 1.0.1
 
