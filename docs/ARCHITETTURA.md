@@ -125,8 +125,9 @@ Codice (webroot):
   includes/   conf.php config.php db.php db_init.php auth.php helpers.php
               nav.php head.php head_dark.php foot.php
               markers_table.php marker_modal.php preview_modal.php
+              zip_stream.php      ← ZIP composto mentre si invia (1.2)
   api/        status.php start.php stop.php recordings.php marker.php
-              download.php system.php test_source.php
+              download.php download_zip.php system.php test_source.php
               preview_start.php preview_stop.php
               validate_oncalendar.php volume_order.php volume_enable.php
               trim.php            ← in quarantena

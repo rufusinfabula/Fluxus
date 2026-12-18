@@ -386,9 +386,19 @@ durata, dimensione e stato.
 
 - **Clicca una riga** per aprirla.
 - **Il pallino a sinistra** seleziona. Selezionandone una o più, appare in basso
-  una barra con **Elimina selezionate**: la conferma ti elenca i codici, così
-  non cancelli per sbaglio le righe sbagliate. Le registrazioni **in corso** non
-  sono selezionabili.
+  una barra con **Scarica** e **Elimina selezionate**. Per l'eliminazione la
+  conferma ti elenca i codici, così non cancelli per sbaglio le righe
+  sbagliate. Le registrazioni **in corso** non sono selezionabili.
+- **Scarica** apre una finestra in cui scegli **Solo le registrazioni** o
+  **Registrazioni e cue**, e vedi quanto peserà lo scaricamento. Arriva un
+  unico file `Fluxus-<data>.zip`, con una cartella per registrazione: dentro
+  il file (o i segmenti), i marker in CSV, TXT e JSON, il file FCPXML per il
+  montaggio e, se li hai chiesti, una cartella `cue/` con le clip dei cue
+  pronti, chiamate con il punto del cue e la sua etichetta. Il file
+  `LEGGIMI.txt` dice cosa non c'è e perché: cue non ancora estratti o scaduti,
+  registrazioni su un disco scollegato (di quelle trovi solo i marker).
+  Lo scaricamento lo segue il browser come ogni altro; sul Fluxus non resta
+  nessuna copia.
 - Un'**icona di avviso** al posto della dimensione significa che i file sono su
   un disco esterno attualmente scollegato.
 

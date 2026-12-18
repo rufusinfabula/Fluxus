@@ -122,6 +122,9 @@ include __DIR__ . '/includes/head.php';
 <!-- Barra delle azioni di selezione: compare solo quando c'è almeno una riga spuntata. -->
 <div id="fm-bulkbar" class="fm-bulkbar uk-flex uk-flex-middle uk-margin-small-bottom" hidden>
     <span class="uk-text-meta uk-margin-small-right"><strong id="fm-bulk-count">0</strong> selezionate</span>
+    <button id="fm-bulk-zip" class="uk-button uk-button-primary uk-button-small uk-margin-small-right" type="button">
+        <span uk-icon="icon: download; ratio: 0.8"></span> Scarica
+    </button>
     <button id="fm-bulk-delete" class="uk-button uk-button-danger uk-button-small" type="button">
         <span uk-icon="icon: trash; ratio: 0.8"></span> Elimina selezionate
     </button>
@@ -129,6 +132,32 @@ include __DIR__ . '/includes/head.php';
         Annulla selezione
     </button>
 </div>
+
+<!-- Scaricamento in un unico ZIP (1.2.0): si sceglie cosa, si vede quanto pesa, si parte. -->
+<div id="fm-zip-modal" uk-modal="stack: true">
+    <div class="uk-modal-dialog uk-modal-body">
+        <h3 class="uk-modal-title" style="font-size:20px;">Scarica <span id="fm-zip-n">0</span> registrazion<span id="fm-zip-i">i</span></h3>
+        <p class="uk-text-meta uk-margin-small" id="fm-zip-codes"></p>
+        <div class="uk-margin">
+            <label class="uk-display-block uk-margin-small-bottom">
+                <input class="uk-radio" type="radio" name="fm-zip-cosa" value="0" checked> Solo le registrazioni
+            </label>
+            <label class="uk-display-block">
+                <input class="uk-radio" type="radio" name="fm-zip-cosa" value="1"> Registrazioni e cue
+            </label>
+        </div>
+        <p class="uk-text-meta">Un unico file ZIP, una cartella per registrazione. I marker ci sono sempre;
+            i cue solo se già pronti. Un file LEGGIMI dice cosa è rimasto fuori.</p>
+        <div id="fm-zip-sum" class="uk-text-small uk-margin-small"></div>
+        <p class="uk-text-right uk-margin-remove-bottom">
+            <button class="uk-button uk-button-default uk-modal-close" type="button">Annulla</button>
+            <button id="fm-zip-go" class="uk-button uk-button-primary uk-margin-small-left" type="button" disabled>Scarica</button>
+        </p>
+    </div>
+</div>
+<form id="fm-zip-form" method="post" action="<?= $webBase ?>/api/download_zip.php" hidden>
+    <input type="hidden" name="ids"><input type="hidden" name="cue">
+</form>
 
 <div class="uk-overflow-auto">
 <table class="uk-table uk-table-small uk-table-middle fm-table">
@@ -255,6 +284,74 @@ include __DIR__ . '/includes/head.php';
     btnClear.addEventListener('click', function () {
         checks.forEach(function (c) { c.checked = false; });
         refresh();
+    });
+
+    // --- Scarica in ZIP -------------------------------------------------------
+    var zipModal = document.getElementById('fm-zip-modal');
+    var zipSum   = document.getElementById('fm-zip-sum');
+    var zipGo    = document.getElementById('fm-zip-go');
+    var zipForm  = document.getElementById('fm-zip-form');
+    var zipIds   = [];
+    var zipReq   = 0;
+
+    function zipCosa() {
+        return zipModal.querySelector('input[name="fm-zip-cosa"]:checked').value;
+    }
+
+    // Prima di partire si chiede al server quanto peserà lo ZIP e cosa
+    // resterà fuori: uno scaricamento di molti GB non deve essere una sorpresa.
+    function zipAnteprima() {
+        var mio = ++zipReq;
+        zipGo.disabled = true;
+        zipSum.innerHTML = '<div uk-spinner="ratio: 0.5"></div> Calcolo…';
+        var fd = new FormData();
+        fd.append('ids', zipIds.join(','));
+        fd.append('cue', zipCosa());
+        fd.append('anteprima', '1');
+        fetch('<?= $webBase ?>/api/download_zip.php', { method: 'POST', body: fd })
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+                if (mio !== zipReq) return;
+                if (!j.ok) throw new Error(j.error || 'Errore');
+                var h = '<strong>' + j.dimensione + '</strong> · ' + j.file + ' file';
+                if (j.note && j.note.length) {
+                    h += '<ul class="uk-list uk-list-collapse uk-text-meta uk-margin-small-top">' +
+                         j.note.map(function (n) {
+                             return '<li>' + n.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }) + '</li>';
+                         }).join('') + '</ul>';
+                }
+                zipSum.innerHTML = h;
+                zipGo.disabled = false;
+            })
+            .catch(function (e) {
+                if (mio !== zipReq) return;
+                zipSum.innerHTML = '<span class="uk-text-danger">' + e.message + '</span>';
+            });
+    }
+
+    Array.prototype.forEach.call(zipModal.querySelectorAll('input[name="fm-zip-cosa"]'), function (r) {
+        r.addEventListener('change', zipAnteprima);
+    });
+
+    document.getElementById('fm-bulk-zip').addEventListener('click', function () {
+        var sel = selected();
+        if (!sel.length) return;
+        zipIds = sel.map(function (c) { return c.value; });
+        document.getElementById('fm-zip-n').textContent = zipIds.length;
+        document.getElementById('fm-zip-i').textContent = zipIds.length === 1 ? 'e' : 'i';
+        document.getElementById('fm-zip-codes').textContent = sel.map(function (c) { return c.dataset.code; }).join(', ');
+        UIkit.modal(zipModal).show();
+        zipAnteprima();
+    });
+
+    // Un form vero e non fetch: così lo ZIP lo riceve il browser, che lo salva
+    // da sé mostrando avanzamento e tempo rimanente, senza tenerlo in memoria.
+    zipGo.addEventListener('click', function () {
+        zipForm.elements.ids.value = zipIds.join(',');
+        zipForm.elements.cue.value = zipCosa();
+        zipForm.submit();
+        UIkit.modal(zipModal).hide();
+        UIkit.notification({ message: 'Scaricamento avviato: lo segue il browser', status: 'success', pos: 'bottom-right' });
     });
 
     btnDel.addEventListener('click', function () {

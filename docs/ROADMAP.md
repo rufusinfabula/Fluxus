@@ -188,9 +188,15 @@ registrazioni e si sceglie se scaricare **solo le registrazioni** o **anche
 tutti i loro cue**. Arriva un unico **ZIP diviso in cartelle**, scaricato dal
 browser che ha fatto la richiesta.
 
-Da decidere prima del codice: nomi delle cartelle, registrazioni a segmenti,
-registrazioni molto grandi (ZIP composto al volo o preparato su disco), spazio
-libero, tempi.
+Decisioni (2026-12-18): i marker ci sono sempre; i cue non pronti si saltano;
+niente scelta "solo cue". Le registrazioni su un disco scollegato si saltano
+(restano i marker) con una nota nel `LEGGIMI.txt`; lo ZIP si chiama
+`Fluxus-<data>.zip`. ZIP composto al volo, mai su disco: nessuno spazio
+libero da controllare, niente da pulire.
+
+Fatto su `dev`. Provato sul collaudo (600 MB, segmenti, cue doppi e falliti,
+scaricamento interrotto a metà) e da riga di comando il percorso ZIP64, con
+la soglia abbassata a 1 MB.
 
 ---
 

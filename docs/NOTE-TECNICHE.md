@@ -2341,6 +2341,52 @@ sempre, gettoni in variabili, `data-tema` su `<html>`).
 - `color-mix()` per le tinte leggere di badge e avvisi: un colore per ruolo
   invece di tre.
 
+## Scaricare più registrazioni in un ZIP (1.2.0, 2026-12-18)
+
+`api/download_zip.php` manda in un solo ZIP le registrazioni selezionate in
+*Registrazioni*, con o senza i cue. Come è fatto, e perché:
+
+- **Lo ZIP non esiste mai su disco.** `includes/zip_stream.php` (`FmZipStream`)
+  lo compone mentre lo manda: legge ogni file a pezzi da 1 MB e lo passa
+  subito al browser. ZipArchive non c'era (PHP qui non ha l'estensione zip) e
+  comunque scrive l'archivio intero prima di consegnarlo: decine di GB in più
+  sul disco del Pi, da cancellare dopo, e minuti di attesa prima del primo
+  byte. Così invece non c'è niente da pulire, né spazio libero da controllare.
+- **Nemmeno nginx lo accumula**: la risposta porta `X-Accel-Buffering: no`.
+  Senza, nginx salverebbe in `/var/lib/nginx` ciò che il browser non ha ancora
+  preso. Provato: durante uno scaricamento da 600 MB, zero file lì.
+- **File "stored", non compressi**: mp3 e mp4 sono già compressi, ricomprimerli
+  costerebbe solo processore al Pi.
+- **Lunghezza calcolata prima** e mandata in `Content-Length`, così il browser
+  mostra avanzamento e tempo rimanente. Il CRC invece si conosce solo dopo
+  aver letto il file: va nel *data descriptor* dopo i dati. Calcolo della
+  lunghezza e scrittura leggono dallo stesso piano (`piano()`): se
+  divergessero, il browser riceverebbe un archivio diverso da quello
+  annunciato.
+- **ZIP64 solo dove serve** (un file o una posizione oltre i 4 GB): uno ZIP
+  piccolo resta classico. Il percorso ZIP64 è stato provato abbassando la
+  soglia (`SOGLIA`) a 1 MB: `unzip` e Python lo leggono senza errori.
+- **La sessione si chiude subito** (`session_write_close()`): PHP tiene
+  bloccato il file di sessione finché lo script gira, e uno scaricamento di
+  mezz'ora fermerebbe ogni altra pagina di Fluxus nello stesso browser.
+- **Le registrazioni in corso restano fuori** (e non si possono selezionare):
+  il file cresce mentre lo si legge, e la lunghezza dello ZIP va fissata prima
+  di partire. Se un file cambia o sparisce a metà, lo script si ferma: lo ZIP
+  arriva più corto dell'annunciato e il browser lo segnala come non riuscito,
+  invece di consegnare un archivio rotto senza dirlo.
+- **Browser chiuso a metà**: `connection_aborted()` a ogni pezzo, e PHP smette
+  di leggere il disco.
+- **Anteprima** (`anteprima=1`): stesso calcolo, risposta in JSON, senza
+  FCPXML (che lancia ffprobe su ogni file); per questo il peso mostrato può
+  differire di qualche KB da quello vero.
+- **Nomi**: cartella `"<codice> <sorgente> <data ora locale>"`, cue
+  `"HH-MM-SS etichetta.ext"`; caratteri vietati su Windows tolti, nomi doppi
+  con `(2)`, taglio per caratteri senza mbstring (l'installer non lo chiede).
+  Bit 11 dei flag: nomi in UTF-8, le etichette accentate restano tali.
+- Le clip dei cue passano dallo stesso controllo di `download.php`: percorso
+  reale dentro una delle radici di `fmClipRoots()`.
+- Fuori di proposito: le clip dell'editor EDIT (in quarantena).
+
 ## Dipendenze dell'interfaccia (0.2.0, 2026-07-31)
 
 Fino alla 0.1.0 ogni pagina chiedeva sei file a tre CDN diverse: stile,

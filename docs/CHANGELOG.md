@@ -25,9 +25,20 @@ nessuna fase copre.
 
 ## 1.2.0 — in lavorazione su `dev`
 
-Non ancora rilasciata. La 1.2 porterà lo scaricamento di più registrazioni
-insieme, con o senza i loro cue, in un unico ZIP diviso in cartelle: vedi la
-[roadmap](ROADMAP.md).
+Non ancora rilasciata.
+
+- **Scaricare più registrazioni insieme.** Nella lista *Registrazioni*, con
+  una o più righe selezionate, la barra in basso ha **Scarica**: si sceglie
+  *Solo le registrazioni* o *Registrazioni e cue*, si vede quanto pesa, e
+  arriva un unico `Fluxus-<data>.zip` con una cartella per registrazione
+  (`V047 Sorgente 18.12.2026 10.00/`): il file o i segmenti, i marker in
+  CSV/TXT/JSON (sempre) e l'FCPXML, e con i cue una cartella `cue/` con le
+  clip pronte (`00-01-05 etichetta.mp4`). Un `LEGGIMI.txt` dice cosa è rimasto
+  fuori: cue non pronti, registrazioni su un disco scollegato (di queste ci
+  sono solo i marker), registrazioni in corso.
+- Lo ZIP si compone **mentre parte** (`includes/zip_stream.php`): sul Pi non
+  si scrive nessun archivio, né nginx lo accumula, e non c'è niente da
+  cancellare dopo. Oltre i 4 GB usa ZIP64.
 
 ## 1.1.0
 
