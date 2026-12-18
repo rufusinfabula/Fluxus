@@ -79,6 +79,11 @@ e scegli una password: da lì in poi comparirà una pagina di login.
 È sempre presente, in ogni pagina.
 
 - **Dashboard · Sorgenti · Orari · Registrazioni** — le quattro sezioni.
+- **La mezzaluna** a destra, accanto all'ingranaggio, sceglie il tema:
+  *Classico* (la grafica di sempre), *Glass* (vetro, luci e trasparenze) o
+  *Flat* (le stesse forme, senza vetro), ognuno *Chiaro* o *Scuro*. La scelta
+  resta in quel browser: un altro computer o un altro telefono partono dal
+  Classico chiaro finché non scegli anche lì.
 - **L'ingranaggio** a destra apre le Impostazioni.
 - **L'orologio** mostra l'ora del Pi nel fuso configurato. Se non coincide con
   la tua, gli orari programmati seguono *quella* del Pi, non la tua.

@@ -124,9 +124,9 @@ foreach ($schedules as $s) {
     $rec = $stmt->fetch();
 
     if (!$s['active']) {
-        $esito = ['inattivo', '#faa05a'];
+        $esito = ['inattivo', 'var(--t-warn, #faa05a)'];
     } elseif ($timer['last'] === null) {
-        $esito = ['in attesa', '#999'];
+        $esito = ['in attesa', 'var(--t-muted, #999)'];
     } else {
         $matched = false;
         if ($rec && $rec['start_time']) {
@@ -135,7 +135,7 @@ foreach ($schedules as $s) {
                 $matched = true;
             }
         }
-        $esito = $matched ? ['avviata', '#32d296'] : ['mancata', '#f0506e'];
+        $esito = $matched ? ['avviata', 'var(--t-ok, #32d296)'] : ['mancata', 'var(--t-err, #f0506e)'];
     }
 
     $monitor[] = [
@@ -207,7 +207,7 @@ include __DIR__ . '/includes/head.php';
 </table>
 </div>
 
-<h3 class="fm-section-title uk-margin-top uk-margin-small-bottom" style="font-size:13px;text-transform:none;letter-spacing:0;color:#333;font-weight:600;">
+<h3 class="fm-section-title uk-margin-top uk-margin-small-bottom" style="font-size:13px;text-transform:none;letter-spacing:0;color:var(--t-ink, #333);font-weight:600;">
     <span uk-icon="icon: history; ratio: 0.9"></span> Monitor timer systemd
 </h3>
 <div class="uk-overflow-auto">
@@ -226,11 +226,11 @@ include __DIR__ . '/includes/head.php';
                 <div class="uk-text-meta" style="font-size:11px;"><?= fmH($m['label'] ?: '—') ?></div>
             </td>
             <td><span class="fm-prefix-chip"><?= fmH($m['on_calendar']) ?></span></td>
-            <td class="fm-mono" style="font-size:12px;color:#666;"><?= fmH(fmFormatTs($m['last'])) ?></td>
-            <td class="fm-mono" style="font-size:12px;color:#1e87f0;"><?= fmH(fmFormatTs($m['next'])) ?></td>
+            <td class="fm-mono" style="font-size:12px;color:var(--t-ink2, #666);"><?= fmH(fmFormatTs($m['last'])) ?></td>
+            <td class="fm-mono" style="font-size:12px;color:var(--t-info, #1e87f0);"><?= fmH(fmFormatTs($m['next'])) ?></td>
             <td class="fm-mono" style="font-size:12px;">
                 <?php if ($m['rec']): ?>
-                <span style="color:#1e87f0;"><?= fmH($m['rec']['filename_base']) ?></span>
+                <span style="color:var(--t-info, #1e87f0);"><?= fmH($m['rec']['filename_base']) ?></span>
                 <span class="uk-text-meta" style="font-family:inherit;"><?= fmH($m['rec']['status']) ?></span>
                 <?php else: ?>
                 <span class="uk-text-meta">—</span>
@@ -405,13 +405,13 @@ include __DIR__ . '/includes/head.php';
         }).then(function (r) { return r.json(); })
           .then(function (d) {
               if (d.ok) {
-                  onCalInput.style.borderColor = '#32d296';
-                  onCalInput.style.color = '#32d296';
-                  validationEl.innerHTML = '<span style="color:#32d296;">&#10003; Valido — Prossima: ' + d.next + ' (' + d.normalized + ')</span>';
+                  onCalInput.style.borderColor = 'var(--t-ok, #32d296)';
+                  onCalInput.style.color = 'var(--t-ok, #32d296)';
+                  validationEl.innerHTML = '<span style="color:var(--t-ok, #32d296);">&#10003; Valido — Prossima: ' + d.next + ' (' + d.normalized + ')</span>';
                   validOnCalendar = true;
               } else {
-                  onCalInput.style.borderColor = '#f0506e';
-                  validationEl.innerHTML = '<span style="color:#f0506e;">&#10007; ' + d.error + '</span>';
+                  onCalInput.style.borderColor = 'var(--t-err, #f0506e)';
+                  validationEl.innerHTML = '<span style="color:var(--t-err, #f0506e);">&#10007; ' + d.error + '</span>';
                   validOnCalendar = false;
               }
           }).catch(function () { validationEl.innerHTML = ''; });
@@ -425,7 +425,7 @@ include __DIR__ . '/includes/head.php';
     document.getElementById('fm-schedule-form').addEventListener('submit', function (e) {
         if (!validOnCalendar) {
             e.preventDefault();
-            validationEl.innerHTML = '<span style="color:#f0506e;">Inserisci un OnCalendar valido prima di salvare.</span>';
+            validationEl.innerHTML = '<span style="color:var(--t-err, #f0506e);">Inserisci un OnCalendar valido prima di salvare.</span>';
         }
     });
 

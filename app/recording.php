@@ -93,11 +93,11 @@ if ($recording['status'] !== 'recording' && !$recVolumeOffline && in_array($reco
 }
 
 $statusMeta = [
-    'completed' => ['Completata', '#32d296'],
-    'failed'    => ['Fallita',    '#f0506e'],
-    'recording' => ['In corso',  '#f0506e'],
+    'completed' => ['Completata', 'var(--t-ok, #32d296)'],
+    'failed'    => ['Fallita',    'var(--t-err, #f0506e)'],
+    'recording' => ['In corso',  'var(--fm-accent)'],
 ];
-[$statusLabel, $statusColor] = $statusMeta[$recording['status']] ?? [$recording['status'], '#999'];
+[$statusLabel, $statusColor] = $statusMeta[$recording['status']] ?? [$recording['status'], 'var(--t-muted, #999)'];
 $isRecording = $recording['status'] === 'recording';
 $triggerLabel = $recording['trigger_type'] === 'scheduled' ? 'Programmata' : 'Manuale';
 $markerTotal = count($markers);
@@ -141,7 +141,7 @@ include __DIR__ . '/includes/head.php';
                     <strong><?= fmH($recording['current_source_name'] ?? $recording['source_name']) ?></strong>
                     <span style="margin-left:6px;"><?= fmMediaTypeBadge($recording['media_type'], true) ?></span>
                     <?php if (!empty($recording['clock_origin'])): ?>
-                    <span class="uk-badge" style="background:#fdf1e0;color:#b45309;font-size:9px;margin-left:4px;"
+                    <span class="uk-badge" style="background:var(--t-clock-bg, #fdf1e0);color:var(--t-clock, #b45309);font-size:9px;margin-left:4px;"
                           uk-tooltip="Audio caricato a posteriori da un registratore CLOCK esterno">da CLOCK</span>
                     <?php endif; ?>
                 </div>
@@ -182,13 +182,13 @@ include __DIR__ . '/includes/head.php';
         </div>
 
         <?php if ($isRecording): ?>
-        <div class="uk-margin-top" style="padding-top:14px;border-top:1px solid #f2f2f2;">
+        <div class="uk-margin-top" style="padding-top:14px;border-top:1px solid var(--t-sep2, #f2f2f2);">
             <div class="uk-flex" style="gap:8px;flex-wrap:wrap;">
                 <button class="uk-button uk-button-primary uk-button-small fm-on-accent" id="fm-btn-marker">Marker <kbd>M</kbd></button>
                 <?php if ($isClock): ?>
-                <button class="uk-button uk-button-small fm-on-accent" style="background:#1a1a1a;border-color:#444;color:#777;" disabled uk-tooltip="Non disponibile per sorgenti CLOCK"><span uk-icon="icon: nut; ratio: 0.8"></span> Cue <kbd>C</kbd></button>
+                <button class="uk-button uk-button-small fm-on-accent" style="background:var(--t-cue-bg, #1a1a1a);border-color:var(--t-cue-border, #444);color:var(--t-cue-off, #777);" disabled uk-tooltip="Non disponibile per sorgenti CLOCK"><span uk-icon="icon: nut; ratio: 0.8"></span> Cue <kbd>C</kbd></button>
                 <?php else: ?>
-                <button class="uk-button uk-button-small fm-btn-cue fm-on-accent" style="background:#1a1a1a;border-color:#444;color:#e0e0e0;" id="fm-btn-cue"><span uk-icon="icon: nut; ratio: 0.8"></span> Cue <kbd>C</kbd></button>
+                <button class="uk-button uk-button-small fm-btn-cue fm-on-accent" style="background:var(--t-cue-bg, #1a1a1a);border-color:var(--t-cue-border, #444);color:var(--t-cue-ink, #e0e0e0);" id="fm-btn-cue"><span uk-icon="icon: nut; ratio: 0.8"></span> Cue <kbd>C</kbd></button>
                 <?php endif; ?>
                 <button class="uk-button uk-button-danger uk-button-small" id="fm-btn-stop"><span class="fm-stop-dot-btn"></span>STOP</button>
                 <?php if (!$isClock): ?>
@@ -235,20 +235,20 @@ include __DIR__ . '/includes/head.php';
         </h3>
         <div class="uk-margin-small-top">
             <a class="fm-download-row uk-link-reset" style="display:flex;" href="<?= fmH($markersUrls['csv']) ?>" download>
-                <span class="fm-dl-icon" uk-icon="icon: list; ratio: 1.1" style="color:#32d296;"></span>
+                <span class="fm-dl-icon" uk-icon="icon: list; ratio: 1.1" style="color:var(--t-ok, #32d296);"></span>
                 <div><div class="fm-download-title"><strong>CSV</strong> marker</div><div class="fm-download-desc">Excel, Numbers</div></div>
             </a>
             <a class="fm-download-row uk-link-reset" style="display:flex;" href="<?= fmH($markersUrls['txt']) ?>" download>
-                <span class="fm-dl-icon" uk-icon="icon: file-edit; ratio: 1.1" style="color:#666;"></span>
+                <span class="fm-dl-icon" uk-icon="icon: file-edit; ratio: 1.1" style="color:var(--t-ink2, #666);"></span>
                 <div><div class="fm-download-title"><strong>TXT</strong> marker</div><div class="fm-download-desc">Leggibile, note</div></div>
             </a>
             <a class="fm-download-row uk-link-reset" style="display:flex;" href="<?= fmH($markersUrls['json']) ?>" download>
-                <span class="fm-dl-icon" uk-icon="icon: code; ratio: 1.1" style="color:#f0506e;"></span>
+                <span class="fm-dl-icon" uk-icon="icon: code; ratio: 1.1" style="color:var(--t-err, #f0506e);"></span>
                 <div><div class="fm-download-title"><strong>JSON</strong> marker</div><div class="fm-download-desc">Strutturato, con clip</div></div>
             </a>
             <?php if ($fcpxmlUrl): ?>
             <a class="fm-download-row uk-link-reset" style="display:flex;" href="<?= fmH($fcpxmlUrl) ?>" download>
-                <span class="fm-dl-icon" uk-icon="icon: video-camera; ratio: 1.1" style="color:#0abfbf;"></span>
+                <span class="fm-dl-icon" uk-icon="icon: video-camera; ratio: 1.1" style="color:var(--t-teal, #0abfbf);"></span>
                 <div><div class="fm-download-title"><strong>FCPXML</strong> marker</div><div class="fm-download-desc">Final Cut Pro, Resolve</div></div>
             </a>
             <?php endif; ?>
@@ -457,7 +457,7 @@ if (!$isRecording) {
             l'unico contenuto di questa registrazione.
         </p>
         <?php if (!$isRecording): ?>
-        <div class="uk-margin-top" style="border-top:1px solid #f2f2f2;padding-top:12px;">
+        <div class="uk-margin-top" style="border-top:1px solid var(--t-sep2, #f2f2f2);padding-top:12px;">
             <div class="uk-text-meta" style="font-size:12px;margin-bottom:8px;">
                 Puoi collegare a questa sessione l'audio registrato nel frattempo da un
                 dispositivo esterno: i marker verranno posizionati rispetto a questo file.
@@ -496,7 +496,7 @@ if (!$isRecording) {
                 <span class="fm-segplayer-size"><?= fmH(fmFormatBytes($singleSize ?: 0)) ?></span>
             </div>
         <?php elseif ($isSegmented && $segmentFiles): ?>
-            <h3 class="uk-margin-remove-bottom uk-flex uk-flex-middle" style="gap:8px;font-size:22px;font-weight:600;color:#333;">
+            <h3 class="uk-margin-remove-bottom uk-flex uk-flex-middle" style="gap:8px;font-size:22px;font-weight:600;color:var(--t-ink, #333);">
                 <span uk-icon="icon: list; ratio: 1.1"></span> Segmenti (<?= count($segmentFiles) ?>)
             </h3>
             <?php if ($isRecording): ?>
@@ -542,7 +542,7 @@ if (!$isRecording) {
 <?php if (!$isRecording): ?>
 <?php /* In fondo alla pagina, dopo l'elenco marker: è un'azione irreversibile e
          non deve stare accanto a ciò che si consulta di continuo. */ ?>
-<div class="uk-card uk-card-default uk-card-body fm-card fm-danger-zone uk-margin-top" style="border-left:3px solid #f0506e;">
+<div class="uk-card uk-card-default uk-card-body fm-card fm-danger-zone uk-margin-top" style="border-left:3px solid var(--fm-accent);">
     <h3 class="fm-danger-zone-title"><span uk-icon="icon: warning"></span> Zona pericolosa</h3>
     <p class="uk-text-meta uk-margin-small-bottom">
         Elimina la registrazione<?= $isClock ? '' : ', i file ' . ($isVideo ? 'MP4' : 'MP3') ?> e tutti i marker<?= $isClock ? '' : ' e clip' ?> associati.
@@ -635,7 +635,7 @@ if (!$isRecording) {
         function posthocMsg(text, ok) {
             var box = document.getElementById('fm-posthoc-msg');
             box.style.display = '';
-            box.style.color = ok ? '#32d296' : '#f0506e';
+            box.style.color = ok ? 'var(--t-ok, #32d296)' : 'var(--t-err, #f0506e)';
             box.textContent = text;
         }
 
@@ -717,7 +717,7 @@ if (!$isRecording) {
 
             function showMsg(text, ok) {
                 msgEl.style.display = '';
-                msgEl.style.color = ok ? '#32d296' : '#f0506e';
+                msgEl.style.color = ok ? 'var(--t-ok, #32d296)' : 'var(--t-err, #f0506e)';
                 msgEl.textContent = text;
             }
             function mb(bytes) { return (bytes / 1048576).toFixed(1).replace('.', ',') + ' MB'; }

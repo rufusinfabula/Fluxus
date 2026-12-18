@@ -238,7 +238,7 @@ include __DIR__ . '/includes/head.php';
     <div id="fm-volume-list" class="fm-vol-list" uk-sortable="handle: .fm-drag-handle">
     <?php foreach ($displayVolumes as $d):
         $usable = $d['online'] && ($d['is_root'] || $d['writable']);
-        $barColor = $d['used_pct'] > 85 ? '#f0506e' : ($d['used_pct'] > 70 ? '#faa05a' : '#32d296');
+        $barColor = $d['used_pct'] > 85 ? 'var(--t-err, #f0506e)' : ($d['used_pct'] > 70 ? 'var(--t-warn, #faa05a)' : 'var(--t-ok, #32d296)');
         $isAudio = $currentAudioMount === $d['mount'];
         $isVideo = $currentVideoMount === $d['mount'];
     ?>
@@ -405,7 +405,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // dell'istanza, e va detto all'utente prima che accetti di preparare il disco.
     var volumeDir = <?= json_encode(FM_VOLUME_DIR) ?>;
     // Stessi colori dei tag AUDIO/VIDEO usati in tutta la UI.
-    var AUDIO = '#1e87f0', VIDEO = '#a855c9', NONE = '#9aa0ad';
+    var AUDIO = 'var(--t-audio, #1e87f0)', VIDEO = 'var(--t-video, #a855c9)', NONE = 'var(--t-none, #9aa0ad)';
     var timer = null;
 
     function say(text, cls) {

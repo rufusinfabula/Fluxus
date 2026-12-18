@@ -54,9 +54,9 @@ $recent = $db->query("SELECT r.*,
     WHERE r.status != 'recording' ORDER BY r.id DESC LIMIT 10")->fetchAll();
 
 $statusMeta = [
-    'completed' => ['Completata', '#32d296'],
-    'failed'    => ['Fallita',    '#f0506e'],
-    'recording' => ['In corso',  '#f0506e'],
+    'completed' => ['Completata', 'var(--t-ok, #32d296)'],
+    'failed'    => ['Fallita',    'var(--t-err, #f0506e)'],
+    'recording' => ['In corso',  'var(--fm-accent)'],
 ];
 
 $pageTitle = 'Dashboard';
@@ -113,9 +113,9 @@ include __DIR__ . '/includes/head.php';
                 </button>
                 <button class="uk-button uk-button-primary uk-button-small fm-btn-marker" data-recording-id="<?= (int)$rec['id'] ?>" data-media-type="<?= fmH($s['media_type']) ?>">Marker <kbd>M</kbd></button>
                 <?php if ($isClock): ?>
-                <button class="uk-button uk-button-small" style="background:#1a1a1a;border-color:#444;color:#666;" disabled uk-tooltip="Non disponibile per sorgenti CLOCK"><span uk-icon="icon: nut; ratio: 0.8"></span> Cue <kbd>C</kbd></button>
+                <button class="uk-button uk-button-small" style="background:var(--t-cue-bg, #1a1a1a);border-color:var(--t-cue-border, #444);color:var(--t-cue-off, #666);" disabled uk-tooltip="Non disponibile per sorgenti CLOCK"><span uk-icon="icon: nut; ratio: 0.8"></span> Cue <kbd>C</kbd></button>
                 <?php else: ?>
-                <button class="uk-button uk-button-small fm-btn-cue-btn" style="background:#1a1a1a;border-color:#444;color:#e0e0e0;" data-recording-id="<?= (int)$rec['id'] ?>"><span uk-icon="icon: nut; ratio: 0.8"></span> Cue <kbd>C</kbd></button>
+                <button class="uk-button uk-button-small fm-btn-cue-btn" style="background:var(--t-cue-bg, #1a1a1a);border-color:var(--t-cue-border, #444);color:var(--t-cue-ink, #e0e0e0);" data-recording-id="<?= (int)$rec['id'] ?>"><span uk-icon="icon: nut; ratio: 0.8"></span> Cue <kbd>C</kbd></button>
                 <?php endif; ?>
                 <?php else: ?>
                 <button class="uk-button uk-button-danger uk-button-small fm-btn-rec" data-source-id="<?= (int)$s['id'] ?>">
@@ -211,7 +211,7 @@ include __DIR__ . '/includes/head.php';
             </td>
             <td><?= fmH($u['label'] ?: '—') ?></td>
             <td><span class="fm-prefix-chip"><?= fmH($u['on_calendar']) ?></span></td>
-            <td class="fm-mono" style="font-size:12px;color:#1e87f0;"><?= fmH(fmFormatTs($u['next'])) ?></td>
+            <td class="fm-mono" style="font-size:12px;color:var(--t-info, #1e87f0);"><?= fmH(fmFormatTs($u['next'])) ?></td>
         </tr>
     <?php endforeach; ?>
     </tbody>
@@ -234,7 +234,7 @@ include __DIR__ . '/includes/head.php';
         <tr><td colspan="6" class="uk-text-meta">Nessuna registrazione.</td></tr>
     <?php endif; ?>
     <?php foreach ($recent as $r):
-        [$statusLabel, $statusColor] = $statusMeta[$r['status']] ?? [$r['status'], '#999'];
+        [$statusLabel, $statusColor] = $statusMeta[$r['status']] ?? [$r['status'], 'var(--t-muted, #999)'];
     ?>
         <tr data-media-type="<?= $r['media_type'] ?>" class="fm-row-clickable" onclick="location.href='<?= $webBase ?>/recording.php?id=<?= fmRecCode((int)$r['id'], $r['media_type']) ?>'">
             <td><?= fmMediaTypeBadge($r['media_type'], true) ?></td>
@@ -497,7 +497,7 @@ include __DIR__ . '/includes/head.php';
         btn.disabled = true;
         btn.innerHTML = '<span uk-spinner="ratio: 0.6"></span>';
         box.style.display = '';
-        box.style.color = '#999';
+        box.style.color = 'var(--t-muted, #999)';
         box.textContent = 'Verifica in corso…';
 
         fetch(base + '/api/test_source.php', {
@@ -507,14 +507,14 @@ include __DIR__ . '/includes/head.php';
         }).then(function (r) { return r.json(); })
           .then(function (d) {
               if (d.ok) {
-                  box.style.color = '#32d296';
+                  box.style.color = 'var(--t-ok, #32d296)';
                   box.textContent = '✓ Raggiungibile — ' + (d.summary || '');
               } else {
-                  box.style.color = '#f0506e';
+                  box.style.color = 'var(--t-err, #f0506e)';
                   box.textContent = '✗ Non raggiungibile — ' + (d.error || 'errore sconosciuto');
               }
           }).catch(function () {
-              box.style.color = '#f0506e';
+              box.style.color = 'var(--t-err, #f0506e)';
               box.textContent = '✗ Errore di rete durante la verifica';
           }).then(function () {
               btn.disabled = false;

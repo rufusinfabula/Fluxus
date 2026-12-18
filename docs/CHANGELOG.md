@@ -31,6 +31,29 @@ scelti da un'icona nella barra in alto e ricordati dal browser. Il Classico
 chiaro, la grafica di sempre, resta quello di partenza. La versione stabile è
 la 1.0.1, sul branch `1.0`.
 
+**Temi dell'interfaccia — prima stesura.** Nella barra in alto, accanto
+all'ingranaggio, un'icona a mezzaluna apre la tendina del tema: *Classico*,
+*Glass*, *Flat*, e sotto *Chiaro* / *Scuro*. Le due scelte sono indipendenti,
+il cambio è immediato e resta in questo browser (`localStorage`, una chiave per
+ogni installazione: collaudo e produzione sulla stessa macchina non si
+scambiano il tema). Niente sul server, nessuna migrazione.
+
+- `assets/tema.js`, nel `<head>`: scrive `data-tema` e `data-luce` su `<html>`
+  prima che la pagina si disegni; aggiunge la classe `fm-temato` solo se il
+  tema non è Classico chiaro.
+- `assets/temi.css`, dopo `style.css`: i cinque temi nuovi, scritti una volta
+  sola con i gettoni `--t-*`, e ridipinti solo sotto `.fm-temato`. Il Flat è
+  il Glass con vetro, sfocato, luci e riflessi spenti.
+- I colori scritti dentro le pagine e nel JavaScript (stati, esiti, tipi di
+  sorgente, pulsanti CUE) diventano `var(--t-…, colore di sempre)`: nel
+  Classico chiaro la variabile non esiste e vale il colore di prima.
+- Restano uguali in tutti i temi: il rosso della registrazione, i lettori
+  video su fondo nero, gli editor della forma d'onda (senza selettore).
+
+Provato sul collaudo: tutte le pagine rispondono senza errori, il selettore
+c'è dove deve (non nell'accesso e negli editor). **Non ancora guardato a
+occhio** nei sei temi, pagina per pagina: è il passo successivo.
+
 ## 1.0.1
 
 **Database protetto.** La cartella del database diventa `2770` e il database

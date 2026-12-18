@@ -1,0 +1,1266 @@
+/* Fluxus — temi dell'interfaccia (dalla 1.1.0). Caricato dopo style.css.
+ *
+ * Tre temi, ognuno chiaro o scuro: Classico, Glass, Flat. Lo sceglie
+ * assets/tema.js, che scrive data-tema e data-luce su <html>.
+ *
+ * ⚠️ Il Classico chiaro è la grafica di sempre e NON si tocca: tutto ciò che
+ * ridipinge sta sotto .fm-temato, una classe che tema.js mette solo quando il
+ * tema non è Classico chiaro. Fuori da .fm-temato c'è solo lo stile della
+ * tendina del tema, che è nuova e serve in tutti i temi.
+ *
+ * Come è fatto:
+ *  1. la tendina del tema;
+ *  2. i gettoni (--t-*) di ciascun tema. Gli stessi nomi li usano anche le
+ *     pagine, scritti come var(--t-ok, #32d296): fuori da .fm-temato la
+ *     variabile non esiste e vale il colore di sempre;
+ *  3. le regole, scritte una volta sola con i gettoni: valgono per tutti e
+ *     cinque i temi nuovi;
+ *  4. ciò che è solo del Glass: vetro, luci, grana.
+ *
+ * Il Flat è il Glass con gli effetti spenti: stessi colori e stesse forme,
+ * pannelli pieni, niente sfocato, niente luci, niente riflessi.
+ *
+ * Restano uguali in tutti i temi, di proposito: il rosso di REC, STOP e della
+ * registrazione in corso (#f0506e), i lettori video su fondo nero, gli editor
+ * della forma d'onda (head_dark.php non carica né questo foglio né tema.js).
+ */
+
+/* ═══ 1. Tendina del tema (tutti i temi) ═════════════════════════════════ */
+
+.fm-tema-btn .fm-tema-ico {
+    display: block;
+}
+
+.fm-tema-menu {
+    width: 260px;
+    padding: 12px;
+}
+
+.fm-tema-titolo {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    font-weight: 600;
+    color: #999;
+    margin: 0 0 6px 2px;
+}
+
+.fm-tema-titolo-luce {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.fm-tema-voce {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 44px;
+    padding: 6px 8px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: #333;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.fm-tema-voce:hover {
+    background: rgba(0, 0, 0, .04);
+}
+
+.fm-tema-voce[aria-pressed="true"] {
+    background: rgba(0, 0, 0, .06);
+}
+
+.fm-tema-pallino {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid #bbb;
+}
+
+.fm-tema-voce[aria-pressed="true"] .fm-tema-pallino {
+    border-color: var(--fm-accent);
+    background: var(--fm-accent);
+    box-shadow: inset 0 0 0 2px #fff;
+}
+
+.fm-tema-testo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.fm-tema-testo b {
+    font-weight: 600;
+}
+
+.fm-tema-testo small {
+    font-size: 12px;
+    color: #999;
+}
+
+.fm-tema-luce {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3px;
+    padding: 3px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, .06);
+}
+
+.fm-tema-luce button {
+    min-height: 36px;
+    border: 0;
+    border-radius: 3px;
+    background: transparent;
+    color: #777;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.fm-tema-luce button[aria-pressed="true"] {
+    background: #fff;
+    color: #333;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .18);
+}
+
+.fm-tema-voce:focus-visible,
+.fm-tema-luce button:focus-visible {
+    outline: 2px solid var(--fm-accent);
+    outline-offset: 1px;
+}
+
+/* ═══ 2. Gettoni ═════════════════════════════════════════════════════════ */
+
+/* ── Classico scuro: la grafica di sempre, di notte ─────────────────────── */
+html[data-tema="classico"][data-luce="scuro"] {
+    color-scheme: dark;
+    --t-bg: #141519;
+    --t-text: #c4c8d0;
+    --t-ink: #ececec;
+    --t-ink2: #b4b8c2;
+    --t-muted: #9a9ea8;
+    --t-faint: #7a7e88;
+    --t-sep: #2b2d34;
+    --t-sep2: #23252b;
+    --t-hover: #1f2127;
+    --t-soft-bg: #22242b;
+    --t-link: #6cb4ff;
+
+    --t-panel: #1c1e24;
+    --t-panel-border: 0 none;
+    --t-panel-shadow: 0 5px 15px rgba(0, 0, 0, .35);
+    --t-panel-shadow-su: 0 4px 14px rgba(0, 0, 0, .5);
+    --t-dialog: #1c1e24;
+    --t-radius: 0;
+
+    --t-nav-bg: #1a1b21;
+    --t-nav-border: 0 none;
+    --t-nav-shadow: none;
+    --t-nav-ink: #9a9ea8;
+    --t-nav-active: #ffffff;
+
+    --t-sys-bg: #0d0f1a;
+    --t-sys-border: #05060c;
+    --t-sys-ink: #c8cdd8;
+    --t-sys-label: #8892a4;
+    --t-sys-track: #2a2e3e;
+
+    --t-btn-bg: transparent;
+    --t-btn-border: #3a3c44;
+    --t-btn-border-su: #5a5d66;
+    --t-btn-ink: #ececec;
+    --t-btn-radius: 0;
+    --t-pri-bg: #1e87f0;
+    --t-pri-ink: #ffffff;
+    --t-pri-su: #0f7ae5;
+
+    --t-ctl-bg: #17181d;
+    --t-ctl-border: #3a3c44;
+    --t-ctl-ink: #e0e2e8;
+    --t-ctl-focus: #1e87f0;
+    --t-ctl-radius: 0;
+
+    --t-chip-bg: rgba(240, 80, 110, .14);
+    --t-chip-border: rgba(240, 80, 110, .35);
+    --t-chip-ink: #ff8aa1;
+    --t-chip-radius: 4px;
+    --t-idle-bg: #2a2c33;
+    --t-idle-ink: #a4a8b2;
+    --t-icon-bg: #1c1e24;
+    --t-icon-border: #3a3c44;
+    --t-icon-radius: 4px;
+
+    --t-menu-bg: #22242b;
+    --t-menu-border: 1px solid #33353d;
+    --t-menu-shadow: 0 5px 12px rgba(0, 0, 0, .5);
+
+    --t-active-left: 3px solid #f0506e;
+    --t-active-shadow: var(--t-panel-shadow);
+    --t-sel-bg: rgba(240, 80, 110, .12);
+    --t-sel-border: rgba(240, 80, 110, .35);
+
+    --t-ok: #4fdca6;
+    --t-err: #ff6b85;
+    --t-warn: #ffb36b;
+    --t-info: #6cb4ff;
+    --t-audio: #5aa9ff;
+    --t-video: #c98ae6;
+    --t-clock: #f0a35a;
+    --t-clock-bg: rgba(240, 163, 90, .14);
+    --t-none: #7a808d;
+    --t-teal: #3fd6d6;
+    --t-cue-bg: #2a2c33;
+    --t-cue-border: #44464e;
+    --t-cue-ink: #e0e0e0;
+    --t-cue-off: #777;
+}
+
+/* ── Glass chiaro ───────────────────────────────────────────────────────── */
+html[data-tema="glass"][data-luce="chiaro"],
+html[data-tema="flat"][data-luce="chiaro"] {
+    color-scheme: light;
+    --t-bg: #f7eef0;
+    --t-text: rgba(29, 20, 23, .8);
+    --t-ink: #1d1417;
+    --t-ink2: rgba(29, 20, 23, .72);
+    --t-muted: rgba(29, 20, 23, .6);
+    --t-faint: rgba(29, 20, 23, .45);
+    --t-sep: rgba(29, 20, 23, .1);
+    --t-sep2: rgba(29, 20, 23, .07);
+    --t-hover: rgba(255, 255, 255, .45);
+    --t-soft-bg: rgba(255, 255, 255, .5);
+    --t-link: #b8213f;
+
+    --t-panel: rgba(255, 255, 255, .45);
+    --t-panel-border: 1px solid rgba(255, 255, 255, .75);
+    --t-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 10px 30px rgba(120, 30, 50, .12);
+    --t-panel-shadow-su: inset 0 1px 0 rgba(255, 255, 255, .9), 0 16px 38px rgba(120, 30, 50, .18);
+    --t-dialog: rgba(255, 255, 255, .82);
+    --t-radius: 18px;
+
+    --t-nav-bg: rgba(255, 255, 255, .55);
+    --t-nav-border: 1px solid rgba(255, 255, 255, .75);
+    --t-nav-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 6px 24px rgba(120, 30, 50, .1);
+    --t-nav-ink: rgba(29, 20, 23, .62);
+    --t-nav-active: #1d1417;
+
+    --t-sys-bg: rgba(36, 22, 28, .74);
+    --t-sys-border: rgba(255, 255, 255, .1);
+    --t-sys-ink: #f3e8eb;
+    --t-sys-label: rgba(243, 232, 235, .62);
+    --t-sys-track: rgba(255, 255, 255, .2);
+
+    --t-btn-bg: rgba(255, 255, 255, .5);
+    --t-btn-border: rgba(29, 20, 23, .12);
+    --t-btn-border-su: rgba(29, 20, 23, .28);
+    --t-btn-ink: #1d1417;
+    --t-btn-radius: 999px;
+    --t-pri-bg: #1d1417;
+    --t-pri-ink: #ffffff;
+    --t-pri-su: #3a2a30;
+
+    --t-ctl-bg: rgba(255, 255, 255, .6);
+    --t-ctl-border: rgba(29, 20, 23, .14);
+    --t-ctl-ink: #1d1417;
+    --t-ctl-focus: rgba(240, 80, 110, .7);
+    --t-ctl-radius: 10px;
+
+    --t-chip-bg: rgba(240, 80, 110, .12);
+    --t-chip-border: rgba(240, 80, 110, .32);
+    --t-chip-ink: #b8213f;
+    --t-chip-radius: 999px;
+    --t-idle-bg: rgba(255, 255, 255, .62);
+    --t-idle-ink: rgba(29, 20, 23, .62);
+    --t-icon-bg: rgba(255, 255, 255, .55);
+    --t-icon-border: rgba(29, 20, 23, .1);
+    --t-icon-radius: 12px;
+
+    --t-menu-bg: rgba(255, 255, 255, .72);
+    --t-menu-border: 1px solid rgba(255, 255, 255, .85);
+    --t-menu-shadow: 0 18px 40px rgba(120, 30, 50, .2);
+
+    --t-active-left: 1px solid rgba(255, 255, 255, .75);
+    --t-active-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 1.5px rgba(240, 80, 110, .75), 0 12px 36px rgba(240, 80, 110, .25);
+    --t-sel-bg: rgba(240, 80, 110, .1);
+    --t-sel-border: rgba(240, 80, 110, .3);
+
+    --t-ok: #178a5e;
+    --t-err: #d0284a;
+    --t-warn: #b4600f;
+    --t-info: #b8213f;
+    --t-audio: #1f6fd1;
+    --t-video: #8a3db0;
+    --t-clock: #a5530c;
+    --t-clock-bg: rgba(180, 83, 9, .1);
+    --t-none: #8a8f9c;
+    --t-teal: #0e8f8f;
+    --t-cue-bg: #3a2a30;
+    --t-cue-border: transparent;
+    --t-cue-ink: #ffffff;
+    --t-cue-off: rgba(255, 255, 255, .5);
+
+    --t-blur: blur(18px) saturate(160%);
+    --t-luce-1: rgba(240, 80, 110, .55);
+    --t-luce-2: rgba(255, 150, 110, .5);
+    --t-luce-3: rgba(140, 180, 235, .55);
+    --t-luce-4: rgba(240, 80, 110, .35);
+    --t-grana: .05;
+}
+
+/* ── Glass scuro ────────────────────────────────────────────────────────── */
+html[data-tema="glass"][data-luce="scuro"],
+html[data-tema="flat"][data-luce="scuro"] {
+    color-scheme: dark;
+    --t-bg: #0f0b0d;
+    --t-text: rgba(246, 241, 243, .82);
+    --t-ink: #f6f1f3;
+    --t-ink2: rgba(246, 241, 243, .74);
+    --t-muted: rgba(246, 241, 243, .62);
+    --t-faint: rgba(246, 241, 243, .45);
+    --t-sep: rgba(255, 255, 255, .1);
+    --t-sep2: rgba(255, 255, 255, .07);
+    --t-hover: rgba(255, 255, 255, .06);
+    --t-soft-bg: rgba(255, 255, 255, .08);
+    --t-link: #ff8aa1;
+
+    --t-panel: rgba(255, 255, 255, .07);
+    --t-panel-border: 1px solid rgba(255, 255, 255, .14);
+    --t-panel-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 30px rgba(0, 0, 0, .35);
+    --t-panel-shadow-su: inset 0 1px 0 rgba(255, 255, 255, .16), 0 16px 38px rgba(0, 0, 0, .45);
+    --t-dialog: rgba(32, 24, 28, .86);
+    --t-radius: 18px;
+
+    --t-nav-bg: rgba(22, 16, 19, .55);
+    --t-nav-border: 1px solid rgba(255, 255, 255, .12);
+    --t-nav-shadow: inset 0 1px 0 rgba(255, 255, 255, .08);
+    --t-nav-ink: rgba(246, 241, 243, .62);
+    --t-nav-active: #ffffff;
+
+    --t-sys-bg: rgba(0, 0, 0, .38);
+    --t-sys-border: rgba(255, 255, 255, .08);
+    --t-sys-ink: #efe6e9;
+    --t-sys-label: rgba(239, 230, 233, .6);
+    --t-sys-track: rgba(255, 255, 255, .16);
+
+    --t-btn-bg: rgba(255, 255, 255, .08);
+    --t-btn-border: rgba(255, 255, 255, .16);
+    --t-btn-border-su: rgba(255, 255, 255, .32);
+    --t-btn-ink: #f6f1f3;
+    --t-btn-radius: 999px;
+    --t-pri-bg: #f6f1f3;
+    --t-pri-ink: #1d1417;
+    --t-pri-su: #ffffff;
+
+    --t-ctl-bg: rgba(255, 255, 255, .06);
+    --t-ctl-border: rgba(255, 255, 255, .16);
+    --t-ctl-ink: #f6f1f3;
+    --t-ctl-focus: rgba(255, 138, 161, .8);
+    --t-ctl-radius: 10px;
+
+    --t-chip-bg: rgba(240, 80, 110, .18);
+    --t-chip-border: rgba(240, 80, 110, .42);
+    --t-chip-ink: #ff8aa1;
+    --t-chip-radius: 999px;
+    --t-idle-bg: rgba(255, 255, 255, .1);
+    --t-idle-ink: rgba(246, 241, 243, .68);
+    --t-icon-bg: rgba(255, 255, 255, .08);
+    --t-icon-border: rgba(255, 255, 255, .16);
+    --t-icon-radius: 12px;
+
+    --t-menu-bg: rgba(32, 24, 28, .72);
+    --t-menu-border: 1px solid rgba(255, 255, 255, .14);
+    --t-menu-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+
+    --t-active-left: 1px solid rgba(255, 255, 255, .14);
+    --t-active-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 0 0 1.5px rgba(240, 80, 110, .8), 0 12px 40px rgba(240, 80, 110, .3);
+    --t-sel-bg: rgba(240, 80, 110, .16);
+    --t-sel-border: rgba(240, 80, 110, .4);
+
+    --t-ok: #5fe0ad;
+    --t-err: #ff7b93;
+    --t-warn: #ffb877;
+    --t-info: #ff8aa1;
+    --t-audio: #6db3ff;
+    --t-video: #d39cf0;
+    --t-clock: #f5ad66;
+    --t-clock-bg: rgba(245, 173, 102, .14);
+    --t-none: #8a8f9c;
+    --t-teal: #4fe0e0;
+    --t-cue-bg: rgba(255, 255, 255, .14);
+    --t-cue-border: rgba(255, 255, 255, .18);
+    --t-cue-ink: #ffffff;
+    --t-cue-off: rgba(255, 255, 255, .45);
+
+    --t-blur: blur(18px) saturate(160%);
+    --t-luce-1: rgba(240, 80, 110, .5);
+    --t-luce-2: rgba(222, 108, 46, .42);
+    --t-luce-3: rgba(78, 102, 160, .5);
+    --t-luce-4: rgba(240, 80, 110, .3);
+    --t-grana: .07;
+}
+
+/* ── Flat: il Glass senza vetro ─────────────────────────────────────────── */
+html[data-tema="flat"][data-luce="chiaro"] {
+    --t-bg: #f5eff1;
+    --t-hover: #faf6f7;
+    --t-soft-bg: #f3edef;
+    --t-panel: #ffffff;
+    --t-panel-border: 1px solid #ece2e5;
+    --t-panel-shadow: 0 2px 10px rgba(120, 30, 50, .06);
+    --t-panel-shadow-su: 0 6px 18px rgba(120, 30, 50, .1);
+    --t-dialog: #ffffff;
+    --t-nav-bg: #ffffff;
+    --t-nav-border: 1px solid #ece2e5;
+    --t-nav-shadow: none;
+    --t-sys-bg: #2a2226;
+    --t-sys-border: #1c1619;
+    --t-sys-track: #4a3f44;
+    --t-btn-bg: #ffffff;
+    --t-btn-border: #e4d9dc;
+    --t-ctl-bg: #ffffff;
+    --t-ctl-border: #e4d9dc;
+    --t-idle-bg: #f3edef;
+    --t-icon-bg: #ffffff;
+    --t-icon-border: #e4d9dc;
+    --t-menu-bg: #ffffff;
+    --t-menu-border: 1px solid #ece2e5;
+    --t-menu-shadow: 0 12px 30px rgba(120, 30, 50, .14);
+    --t-active-left: 1px solid #ece2e5;
+    --t-active-shadow: 0 0 0 1.5px #f0506e, 0 6px 18px rgba(240, 80, 110, .14);
+    --t-blur: none;
+}
+
+html[data-tema="flat"][data-luce="scuro"] {
+    --t-bg: #131013;
+    --t-hover: #221e21;
+    --t-soft-bg: #262124;
+    --t-panel: #1e1a1d;
+    --t-panel-border: 1px solid #2e282c;
+    --t-panel-shadow: 0 2px 10px rgba(0, 0, 0, .3);
+    --t-panel-shadow-su: 0 6px 18px rgba(0, 0, 0, .4);
+    --t-dialog: #1e1a1d;
+    --t-nav-bg: #1a1619;
+    --t-nav-border: 1px solid #2e282c;
+    --t-nav-shadow: none;
+    --t-sys-bg: #0b090a;
+    --t-sys-border: #221d20;
+    --t-sys-track: #3a3236;
+    --t-btn-bg: #262124;
+    --t-btn-border: #3a3236;
+    --t-ctl-bg: #1a1619;
+    --t-ctl-border: #3a3236;
+    --t-idle-bg: #2c272a;
+    --t-icon-bg: #262124;
+    --t-icon-border: #3a3236;
+    --t-menu-bg: #221e21;
+    --t-menu-border: 1px solid #3a3236;
+    --t-menu-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+    --t-cue-bg: #3a3236;
+    --t-cue-border: transparent;
+    --t-active-left: 1px solid #2e282c;
+    --t-active-shadow: 0 0 0 1.5px #f0506e, 0 6px 18px rgba(240, 80, 110, .18);
+    --t-blur: none;
+}
+
+/* ═══ 3. Regole comuni ai cinque temi nuovi ══════════════════════════════ */
+
+/* ── Pagina e testo ─────────────────────────────────────────────────────── */
+html.fm-temato,
+html.fm-temato body {
+    background: var(--t-bg);
+    color: var(--t-text);
+}
+
+.fm-temato h1, .fm-temato h2, .fm-temato h3, .fm-temato h4, .fm-temato h5, .fm-temato h6,
+.fm-temato .uk-h1, .fm-temato .uk-h2, .fm-temato .uk-h3, .fm-temato .uk-h4, .fm-temato .uk-h5, .fm-temato .uk-h6,
+.fm-temato .uk-card-title,
+.fm-temato .uk-form-label,
+.fm-temato .uk-text-emphasis,
+.fm-temato .uk-modal-title,
+.fm-temato .uk-accordion-title,
+.fm-temato .uk-description-list > dt,
+.fm-temato .uk-table caption {
+    color: var(--t-ink);
+}
+
+/* :where() toglie peso alla regola: i pulsanti fatti con <a> (uk-button-*)
+   devono tenere il loro colore. */
+:where(.fm-temato) a,
+:where(.fm-temato) .uk-link {
+    color: var(--t-link);
+}
+
+.fm-temato .uk-text-muted,
+.fm-temato .uk-text-meta,
+.fm-temato .uk-text-meta > a,
+.fm-temato .uk-article-meta,
+.fm-temato .uk-description-list > dd {
+    color: var(--t-muted);
+}
+
+.fm-temato .uk-text-primary { color: var(--t-info); }
+.fm-temato .uk-text-success { color: var(--t-ok); }
+.fm-temato .uk-text-warning { color: var(--t-warn); }
+.fm-temato .uk-text-danger  { color: var(--t-err); }
+
+.fm-temato .uk-background-default { background-color: var(--t-panel); }
+.fm-temato .uk-background-muted   { background-color: var(--t-soft-bg); }
+
+.fm-temato hr,
+.fm-temato .uk-hr,
+.fm-temato .uk-divider-icon::before,
+.fm-temato .uk-divider-icon::after,
+.fm-temato .uk-heading-divider,
+.fm-temato .uk-list-divider > :nth-child(n+2) {
+    border-color: var(--t-sep);
+}
+
+.fm-temato :not(pre) > code,
+.fm-temato :not(pre) > kbd,
+.fm-temato :not(pre) > samp {
+    color: var(--t-chip-ink);
+}
+
+.fm-temato pre {
+    background: var(--t-soft-bg);
+    border-color: var(--t-sep);
+    color: var(--t-text);
+}
+
+.fm-temato kbd {
+    background: var(--t-soft-bg);
+    border-color: var(--t-sep);
+    color: var(--t-ink);
+}
+
+.fm-temato ::placeholder {
+    color: var(--t-faint);
+}
+
+/* ── Barra in alto ──────────────────────────────────────────────────────── */
+/* Il fondo sta in un ::before: un vetro dentro un altro vetro non sfoca
+   niente, e la tendina del tema e quella dei volumi devono poter essere di
+   vetro anche loro (stessa soluzione di Studio Host e Canticus). */
+/* z-index 2: nel Glass la barra di sistema, che sta sotto, è di vetro anche
+   lei e senza questo verrebbe disegnata sopra la tendina del tema. */
+.fm-temato .uk-navbar-container:not(.uk-navbar-transparent) {
+    position: relative;
+    z-index: 2;
+    background: transparent;
+}
+
+.fm-temato .uk-navbar-container:not(.uk-navbar-transparent)::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--t-nav-bg);
+    border-bottom: var(--t-nav-border);
+    box-shadow: var(--t-nav-shadow);
+}
+
+.fm-temato .uk-navbar-nav > li > a,
+.fm-temato .uk-navbar-item,
+.fm-temato .uk-navbar-toggle {
+    color: var(--t-nav-ink);
+}
+
+.fm-temato .uk-navbar-nav > li:hover > a,
+.fm-temato .uk-navbar-nav > li > a[aria-expanded="true"],
+.fm-temato .uk-navbar-nav > li.uk-active > a,
+.fm-temato .uk-navbar-nav .uk-text-bold {
+    color: var(--t-nav-active);
+}
+
+.fm-temato .fm-clock-time {
+    color: var(--t-ink);
+}
+
+.fm-temato .fm-version-badge.uk-badge {
+    background: var(--t-idle-bg);
+    color: var(--t-muted);
+}
+
+/* ── Barra di sistema ───────────────────────────────────────────────────── */
+.fm-temato .fm-sysbar {
+    background: var(--t-sys-bg);
+    border-bottom-color: var(--t-sys-border);
+    color: var(--t-sys-ink);
+}
+
+.fm-temato .fm-sysbar-label,
+.fm-temato .fm-sysbar-abs,
+.fm-temato .fm-sysbar-fresh,
+.fm-temato .fm-vol-more,
+.fm-temato .fm-sysbar-vol-toggle,
+.fm-temato .fm-vol-icon,
+.fm-temato .fm-vol-dropdown-title {
+    color: var(--t-sys-label);
+}
+
+.fm-temato .fm-sysbar-sep {
+    color: var(--t-sys-track);
+}
+
+.fm-temato .fm-sysbar-bar {
+    background: var(--t-sys-track);
+}
+
+.fm-temato .fm-vol-dropdown {
+    background: var(--t-sys-bg);
+    border-color: var(--t-sys-border);
+    color: var(--t-sys-ink);
+    border-radius: var(--t-icon-radius);
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.fm-temato .uk-card-default {
+    background: var(--t-panel);
+    color: var(--t-text);
+    border: var(--t-panel-border);
+    border-radius: var(--t-radius);
+    box-shadow: var(--t-panel-shadow);
+}
+
+.fm-temato .uk-card-default .uk-card-header,
+.fm-temato .uk-card-default .uk-card-footer,
+.fm-temato .fm-card-subsection,
+.fm-temato .fm-preview-inline,
+.fm-temato .fm-posthoc-bar {
+    border-color: var(--t-sep);
+}
+
+.fm-temato .fm-card:hover {
+    box-shadow: var(--t-panel-shadow-su);
+}
+
+.fm-temato .fm-card-active,
+.fm-temato .fm-card-active:hover {
+    border-left: var(--t-active-left);
+    box-shadow: var(--t-active-shadow);
+}
+
+.fm-temato .fm-card-meta,
+.fm-temato .fm-progress-filename,
+.fm-temato .fm-preview-inline-loading,
+.fm-temato .fm-modal-hint,
+.fm-temato .fm-login-note,
+.fm-temato .fm-dl-label,
+.fm-temato .fm-download-row .fm-download-desc,
+.fm-temato .fm-segplayer-idx,
+.fm-temato .fm-posthoc-title,
+.fm-temato .fm-video-inline-close {
+    color: var(--t-muted);
+}
+
+.fm-temato .fm-section-title,
+.fm-temato .fm-micro-label {
+    color: var(--t-muted);
+}
+
+.fm-temato .fm-dl-value,
+.fm-temato .fm-schedule-row .fm-schedule-label {
+    color: var(--t-ink);
+}
+
+.fm-temato .fm-segplayer-dur,
+.fm-temato .fm-segplayer-size,
+.fm-temato .fm-video-inline-name {
+    color: var(--t-ink2);
+}
+
+.fm-temato .fm-dl-row,
+.fm-temato .fm-download-row {
+    border-bottom-color: var(--t-sep2);
+}
+
+.fm-temato .fm-video-file-row:hover,
+.fm-temato .fm-action-icon:hover {
+    background: var(--t-hover);
+}
+
+.fm-temato .fm-posthoc-help {
+    color: var(--t-faint);
+}
+
+/* ── Chip, badge, pill ──────────────────────────────────────────────────── */
+.fm-temato .fm-prefix-chip {
+    background: var(--t-chip-bg);
+    border-color: var(--t-chip-border);
+    color: var(--t-chip-ink);
+    border-radius: var(--t-chip-radius);
+}
+
+.fm-temato .fm-status-pill,
+.fm-temato .fm-idle-badge,
+.fm-temato .uk-badge,
+.fm-temato .uk-label {
+    border-radius: var(--t-chip-radius);
+}
+
+.fm-temato .fm-status-pill-on  { background: var(--t-ok); }
+.fm-temato .fm-status-pill-off { background: var(--t-warn); }
+
+.fm-temato .fm-idle-badge,
+.fm-temato .fm-badge-idle {
+    background: var(--t-idle-bg);
+    color: var(--t-idle-ink);
+}
+
+.fm-temato .fm-badge-audio {
+    background: color-mix(in srgb, var(--t-audio) 14%, transparent);
+    border-color: color-mix(in srgb, var(--t-audio) 35%, transparent);
+    color: var(--t-audio);
+}
+
+.fm-temato .fm-badge-video {
+    background: color-mix(in srgb, var(--t-video) 14%, transparent);
+    border-color: color-mix(in srgb, var(--t-video) 35%, transparent);
+    color: var(--t-video);
+}
+
+.fm-temato .fm-badge-clock {
+    background: var(--t-clock-bg);
+    border-color: color-mix(in srgb, var(--t-clock) 35%, transparent);
+    color: var(--t-clock);
+}
+
+.fm-temato .fm-tag-off {
+    border-color: var(--t-sep);
+    color: var(--t-faint);
+}
+
+.fm-temato .fm-tag-on {
+    border-color: var(--t-muted);
+    color: var(--t-ink2);
+}
+
+.fm-temato .uk-label-success { background: var(--t-ok); }
+.fm-temato .uk-label-warning { background: var(--t-warn); }
+
+/* ── Pulsanti ───────────────────────────────────────────────────────────── */
+.fm-temato .uk-button {
+    border-radius: var(--t-btn-radius);
+}
+
+.fm-temato .uk-button-default {
+    background: var(--t-btn-bg);
+    border-color: var(--t-btn-border);
+    color: var(--t-btn-ink);
+}
+
+.fm-temato .uk-button-default:hover,
+.fm-temato .uk-button-default:focus,
+.fm-temato .uk-button-default.uk-active,
+.fm-temato .uk-button-default:active {
+    background: var(--t-btn-bg);
+    border-color: var(--t-btn-border-su);
+    color: var(--t-btn-ink);
+}
+
+.fm-temato .uk-button-primary {
+    background: var(--t-pri-bg);
+    color: var(--t-pri-ink);
+}
+
+.fm-temato .uk-button-primary:hover,
+.fm-temato .uk-button-primary:focus,
+.fm-temato .uk-button-primary.uk-active,
+.fm-temato .uk-button-primary:active {
+    background: var(--t-pri-su);
+    color: var(--t-pri-ink);
+}
+
+.fm-temato .uk-button-text,
+.fm-temato .uk-button-link {
+    color: var(--t-ink);
+}
+
+.fm-temato .uk-button-default:disabled,
+.fm-temato .uk-button-primary:disabled,
+.fm-temato .uk-button-secondary:disabled,
+.fm-temato .uk-button-danger:disabled {
+    background: var(--t-soft-bg);
+    border-color: var(--t-sep);
+    color: var(--t-faint);
+}
+
+.fm-temato .fm-icon-btn {
+    background: var(--t-icon-bg);
+    border-color: var(--t-icon-border);
+    color: var(--t-ink2);
+    border-radius: var(--t-icon-radius);
+}
+
+.fm-temato .fm-icon-btn:hover {
+    background: var(--t-hover);
+    border-color: var(--t-btn-border-su);
+}
+
+/* Con i pulsanti tondi del Glass e del Flat un gruppo attaccato non si legge:
+   i pulsanti si staccano. */
+html.fm-temato:not([data-tema="classico"]) .uk-button-group {
+    gap: 6px;
+}
+
+html.fm-temato:not([data-tema="classico"]) .uk-button-group > .uk-button:nth-child(n+2),
+html.fm-temato:not([data-tema="classico"]) .uk-button-group > div:nth-child(n+2) .uk-button {
+    margin-left: 0;
+}
+
+/* ── Campi ──────────────────────────────────────────────────────────────── */
+.fm-temato .uk-input,
+.fm-temato .uk-select,
+.fm-temato .uk-textarea {
+    background-color: var(--t-ctl-bg);
+    border-color: var(--t-ctl-border);
+    color: var(--t-ctl-ink);
+    border-radius: var(--t-ctl-radius);
+}
+
+.fm-temato .uk-input:focus,
+.fm-temato .uk-select:focus,
+.fm-temato .uk-textarea:focus {
+    background-color: var(--t-ctl-bg);
+    border-color: var(--t-ctl-focus);
+    color: var(--t-ctl-ink);
+}
+
+.fm-temato .uk-input:disabled,
+.fm-temato .uk-select:disabled,
+.fm-temato .uk-textarea:disabled {
+    background-color: var(--t-soft-bg);
+    border-color: var(--t-sep);
+    color: var(--t-faint);
+}
+
+.fm-temato .uk-select option,
+.fm-temato .uk-select optgroup {
+    background: var(--t-bg);
+    color: var(--t-ink);
+}
+
+/* La freccia della tendina UIkit è un disegno grigio scuro: sui temi scuri
+   ne serve uno chiaro. */
+html.fm-temato[data-luce="scuro"] .uk-select:not([multiple]):not([size]) {
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2224%22%20height%3D%2216%22%20viewBox%3D%220%200%2024%2016%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpolygon%20fill%3D%22%23b4b8c2%22%20points%3D%2212%201%209%206%2015%206%22%20%2F%3E%3Cpolygon%20fill%3D%22%23b4b8c2%22%20points%3D%2212%2013%209%208%2015%208%22%20%2F%3E%3C%2Fsvg%3E%0A");
+}
+
+/* Solo da vuote: spuntate tengono il colore che dice "scelto". */
+.fm-temato .uk-checkbox:not(:checked):not(:indeterminate),
+.fm-temato .uk-radio:not(:checked) {
+    background-color: var(--t-ctl-bg);
+    border-color: var(--t-ctl-border);
+}
+
+.fm-temato .uk-form-danger,
+.fm-temato .uk-form-danger:focus {
+    color: var(--t-err);
+    border-color: var(--t-err);
+}
+
+.fm-temato .fm-dot-check:not(:checked):not(:indeterminate) {
+    background: var(--t-ctl-bg);
+    border-color: var(--t-ctl-border);
+}
+
+/* ── Tabelle ────────────────────────────────────────────────────────────── */
+.fm-temato .uk-table th {
+    color: var(--t-muted);
+}
+
+.fm-temato .uk-table-divider > tr:not(:first-child),
+.fm-temato .uk-table-divider > :not(:first-child) > tr,
+.fm-temato .uk-table-divider > :first-child > tr:not(:first-child) {
+    border-top-color: var(--t-sep);
+}
+
+.fm-temato .uk-table-striped > tr:nth-of-type(odd),
+.fm-temato .uk-table-striped tbody tr:nth-of-type(odd) {
+    background: var(--t-hover);
+    border-color: var(--t-sep);
+}
+
+.fm-temato .uk-table-hover > tr:hover,
+.fm-temato .uk-table-hover tbody tr:hover {
+    background: var(--t-hover);
+}
+
+.fm-temato .fm-table thead th {
+    color: var(--t-faint);
+    border-bottom-color: var(--t-sep);
+}
+
+.fm-temato .fm-table tbody td {
+    border-bottom-color: var(--t-sep2);
+}
+
+.fm-temato .fm-table tbody tr.fm-row-clickable:hover,
+.fm-temato .fm-table tbody tr.fm-video-row-open,
+.fm-temato .fm-table tbody tr.fm-row-clickable.fm-video-row-open:hover,
+.fm-temato .fm-table tbody tr.fm-video-player-row > td {
+    background: var(--t-hover);
+}
+
+.fm-temato .fm-table tbody tr.fm-row-clickable:hover .fm-chevron {
+    color: var(--t-link);
+}
+
+.fm-temato .fm-table .fm-idx,
+.fm-temato .fm-chevron {
+    color: var(--t-faint);
+}
+
+.fm-temato .fm-table .fm-filename {
+    color: var(--t-ink);
+}
+
+.fm-temato .fm-table .fm-date {
+    color: var(--t-ink2);
+}
+
+.fm-temato .fm-table tbody tr.fm-row-selected,
+.fm-temato .fm-table tbody tr.fm-row-clickable.fm-row-selected:hover {
+    background: var(--t-sel-bg);
+}
+
+.fm-temato .fm-bulkbar {
+    background: var(--t-sel-bg);
+    border-color: var(--t-sel-border);
+    border-radius: var(--t-icon-radius);
+}
+
+/* ── Finestre, tendine, avvisi ──────────────────────────────────────────── */
+.fm-temato .uk-modal-dialog,
+.fm-temato .uk-modal-header,
+.fm-temato .uk-modal-footer {
+    background: var(--t-dialog);
+    color: var(--t-text);
+}
+
+.fm-temato .uk-modal-dialog {
+    border-radius: var(--t-radius);
+    border: var(--t-panel-border);
+    box-shadow: var(--t-menu-shadow);
+}
+
+.fm-temato .uk-modal-header {
+    border-bottom-color: var(--t-sep);
+    border-radius: var(--t-radius) var(--t-radius) 0 0;
+}
+
+.fm-temato .uk-modal-footer {
+    border-top-color: var(--t-sep);
+    border-radius: 0 0 var(--t-radius) var(--t-radius);
+}
+
+.fm-temato .uk-close {
+    color: var(--t-muted);
+}
+
+.fm-temato .uk-dropdown,
+.fm-temato .uk-navbar-dropdown {
+    background: var(--t-menu-bg);
+    color: var(--t-text);
+    border: var(--t-menu-border);
+    border-radius: var(--t-icon-radius);
+    box-shadow: var(--t-menu-shadow);
+}
+
+.fm-temato .uk-dropdown-nav > li > a,
+.fm-temato .uk-nav-default > li > a {
+    color: var(--t-muted);
+}
+
+.fm-temato .uk-dropdown-nav > li > a:hover,
+.fm-temato .uk-dropdown-nav > li.uk-active > a,
+.fm-temato .uk-nav-default > li > a:hover,
+.fm-temato .uk-nav-default > li.uk-active > a {
+    color: var(--t-ink);
+}
+
+.fm-temato .uk-alert {
+    background: var(--t-soft-bg);
+    color: var(--t-text);
+    border-radius: var(--t-icon-radius);
+}
+
+.fm-temato .uk-alert-primary { background: color-mix(in srgb, var(--t-info) 12%, transparent); color: var(--t-info); }
+.fm-temato .uk-alert-success { background: color-mix(in srgb, var(--t-ok) 12%, transparent);   color: var(--t-ok); }
+.fm-temato .uk-alert-warning { background: color-mix(in srgb, var(--t-warn) 12%, transparent); color: var(--t-warn); }
+.fm-temato .uk-alert-danger  { background: color-mix(in srgb, var(--t-err) 12%, transparent);  color: var(--t-err); }
+
+.fm-temato .uk-notification-message {
+    background: var(--t-dialog);
+    color: var(--t-ink);
+    border: var(--t-menu-border);
+    border-radius: var(--t-icon-radius);
+    box-shadow: var(--t-menu-shadow);
+}
+
+.fm-temato .uk-tab::before {
+    border-color: var(--t-sep);
+}
+
+.fm-temato .uk-tab > * > a,
+.fm-temato .uk-subnav > * > a,
+.fm-temato .uk-breadcrumb > * > * {
+    color: var(--t-muted);
+}
+
+.fm-temato .uk-tab > .uk-active > a,
+.fm-temato .uk-tab > * > a:hover,
+.fm-temato .uk-subnav > .uk-active > a,
+.fm-temato .uk-subnav > * > a:hover,
+.fm-temato .uk-breadcrumb > :last-child > * {
+    color: var(--t-ink);
+}
+
+.fm-temato .uk-progress {
+    background-color: var(--t-sep);
+}
+
+.fm-temato .fm-progress-unbounded {
+    background-color: var(--t-chip-bg);
+}
+
+.fm-temato .uk-icon-button {
+    background: var(--t-icon-bg);
+    color: var(--t-ink2);
+}
+
+/* ── Impostazioni: elenco dei dischi, indice ────────────────────────────── */
+.fm-temato .fm-vol-card {
+    background: var(--t-soft-bg);
+    border-color: var(--t-sep);
+    border-radius: var(--t-icon-radius);
+}
+
+.fm-temato .fm-vol-card-disabled {
+    background: transparent;
+}
+
+.fm-temato .fm-vol-drop {
+    background: var(--t-hover);
+    border-color: var(--t-sep);
+    border-radius: var(--t-icon-radius);
+}
+
+.fm-temato .fm-vol-drop:empty:hover {
+    background: var(--t-soft-bg);
+    border-color: var(--t-muted);
+}
+
+.fm-temato .fm-vol-drop:empty::after {
+    color: var(--t-faint);
+}
+
+.fm-temato .fm-vol-drop-audio:not(:empty) {
+    background: color-mix(in srgb, var(--t-audio) 8%, transparent);
+    border-color: color-mix(in srgb, var(--t-audio) 35%, transparent);
+}
+
+.fm-temato .fm-vol-drop-video:not(:empty) {
+    background: color-mix(in srgb, var(--t-video) 8%, transparent);
+    border-color: color-mix(in srgb, var(--t-video) 35%, transparent);
+}
+
+.fm-temato .fm-vol-rescan {
+    border-color: var(--t-sep);
+    color: var(--t-muted);
+}
+
+.fm-temato .fm-vol-rescan:hover,
+.fm-temato .fm-drag-handle:hover {
+    color: var(--t-ink);
+}
+
+.fm-temato .fm-vol-remove,
+.fm-temato .fm-drag-handle,
+.fm-temato .fm-vol-offline,
+.fm-temato .fm-vol-offline-text {
+    color: var(--t-faint);
+}
+
+.fm-temato .fm-vol-chip-warn {
+    background: color-mix(in srgb, var(--t-warn) 14%, transparent);
+    border-color: color-mix(in srgb, var(--t-warn) 35%, transparent);
+    color: var(--t-warn);
+}
+
+.fm-temato .fm-vol-chip-err,
+.fm-temato .fm-vol-remove:hover {
+    background: color-mix(in srgb, var(--t-err) 14%, transparent);
+    border-color: color-mix(in srgb, var(--t-err) 35%, transparent);
+    color: var(--t-err);
+}
+
+.fm-temato .fm-toc {
+    border-left-color: var(--t-sep);
+}
+
+.fm-temato .fm-toc a {
+    color: var(--t-muted);
+}
+
+.fm-temato .fm-toc a:hover {
+    color: var(--t-ink);
+}
+
+/* ── Piè di pagina ──────────────────────────────────────────────────────── */
+.fm-temato .fm-footer {
+    border-top-color: var(--t-sep);
+    color: var(--t-muted);
+}
+
+.fm-temato .fm-footer .fm-mono,
+.fm-temato .fm-signature {
+    color: var(--t-ink2);
+}
+
+.fm-temato .fm-footer-sep {
+    color: var(--t-faint);
+}
+
+/* ── Tendina del tema, nei temi nuovi ───────────────────────────────────── */
+.fm-temato .fm-tema-titolo,
+.fm-temato .fm-tema-testo small {
+    color: var(--t-muted);
+}
+
+.fm-temato .fm-tema-titolo-luce {
+    border-top-color: var(--t-sep);
+}
+
+.fm-temato .fm-tema-voce {
+    color: var(--t-ink);
+    border-radius: var(--t-icon-radius);
+}
+
+.fm-temato .fm-tema-voce:hover,
+.fm-temato .fm-tema-voce[aria-pressed="true"],
+.fm-temato .fm-tema-luce {
+    background: var(--t-sep);
+}
+
+.fm-temato .fm-tema-pallino {
+    border-color: var(--t-faint);
+}
+
+.fm-temato .fm-tema-voce[aria-pressed="true"] .fm-tema-pallino {
+    box-shadow: inset 0 0 0 2px var(--t-panel);
+}
+
+html.fm-temato:not([data-tema="classico"]) .fm-tema-luce,
+html.fm-temato:not([data-tema="classico"]) .fm-tema-luce button {
+    border-radius: 999px;
+}
+
+.fm-temato .fm-tema-luce button {
+    color: var(--t-muted);
+}
+
+.fm-temato .fm-tema-luce button[aria-pressed="true"] {
+    background: var(--t-panel);
+    color: var(--t-ink);
+}
+
+html.fm-temato[data-luce="scuro"] .fm-tema-luce button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, .16);
+}
+
+/* ═══ 4. Solo il Glass: vetro, luci, grana ═══════════════════════════════ */
+
+/* Il vetro si vede solo se dietro c'è colore: sullo sfondo quattro luci
+   sfocate che si muovono piano, e un filo di grana. Tutto CSS, nessun file:
+   l'interfaccia non chiede niente a Internet. */
+html[data-tema="glass"].fm-temato body {
+    position: relative;
+    min-height: 100vh;
+    isolation: isolate;
+}
+
+html[data-tema="glass"].fm-temato body::before,
+html[data-tema="glass"].fm-temato body::after {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+}
+
+html[data-tema="glass"].fm-temato body::before {
+    inset: -6vmax;
+    background:
+        radial-gradient(32vmax 32vmax at 21% 29%, var(--t-luce-1), transparent 65%),
+        radial-gradient(28vmax 28vmax at 79% 25%, var(--t-luce-2), transparent 66%),
+        radial-gradient(34vmax 30vmax at 53% 79%, var(--t-luce-3), transparent 68%),
+        radial-gradient(22vmax 22vmax at 92% 85%, var(--t-luce-4), transparent 70%);
+    filter: blur(30px);
+    animation: t-deriva 38s ease-in-out infinite alternate;
+}
+
+html[data-tema="glass"].fm-temato body::after {
+    inset: 0;
+    opacity: var(--t-grana);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+@keyframes t-deriva {
+    0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+    50%  { transform: translate3d(3vmax, -2vmax, 0) rotate(8deg); }
+    100% { transform: translate3d(-2vmax, 3vmax, 0) rotate(-6deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-tema="glass"].fm-temato body::before {
+        animation: none;
+    }
+}
+
+/* Vetro: pannelli, barre, tendine e finestre. */
+html[data-tema="glass"].fm-temato .uk-navbar-container:not(.uk-navbar-transparent)::before,
+html[data-tema="glass"].fm-temato .fm-sysbar,
+html[data-tema="glass"].fm-temato .uk-card-default,
+html[data-tema="glass"].fm-temato .uk-dropdown,
+html[data-tema="glass"].fm-temato .uk-navbar-dropdown,
+html[data-tema="glass"].fm-temato .fm-vol-dropdown,
+html[data-tema="glass"].fm-temato .uk-modal-dialog,
+html[data-tema="glass"].fm-temato .uk-notification-message,
+html[data-tema="glass"].fm-temato .uk-button-default,
+html[data-tema="glass"].fm-temato .fm-icon-btn {
+    -webkit-backdrop-filter: var(--t-blur);
+    backdrop-filter: var(--t-blur);
+}
+
+/* Sopra ciò che si muove (anteprima video, forma d'onda) il vetro pesa sul
+   dispositivo e non aggiunge niente: lì i pannelli restano pieni. */
+html[data-tema="glass"].fm-temato .fm-preview-inline-video,
+html[data-tema="glass"].fm-temato .fm-video-inline video {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+}
+
+/* Senza sfocato (browser vecchi) il vetro trasparente non si legge: pannelli
+   quasi pieni. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    html[data-tema="glass"][data-luce="chiaro"].fm-temato {
+        --t-panel: rgba(255, 255, 255, .92);
+        --t-nav-bg: rgba(255, 255, 255, .95);
+        --t-menu-bg: #ffffff;
+        --t-dialog: #ffffff;
+    }
+
+    html[data-tema="glass"][data-luce="scuro"].fm-temato {
+        --t-panel: rgba(36, 28, 32, .95);
+        --t-nav-bg: rgba(22, 16, 19, .96);
+        --t-menu-bg: #241c20;
+        --t-dialog: #241c20;
+    }
+}

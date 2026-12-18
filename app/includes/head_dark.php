@@ -15,6 +15,9 @@ $fmWebBase = rtrim(FM_WEB_BASE, '/');
 <link rel="stylesheet" href="<?= $fmWebBase ?>/assets/style.css">
 </head>
 <body class="ed-body">
+<?php // Gli editor della forma d'onda hanno la loro grafica scura, uguale in
+      // tutti i temi: niente selettore del tema nella barra. ?>
+<?php $fmSenzaTema = true; ?>
 <div style="position:sticky;top:0;z-index:980">
 <?php include __DIR__ . '/nav.php'; ?>
 </div>

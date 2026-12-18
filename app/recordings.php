@@ -58,9 +58,9 @@ if ($rows) {
 $sources = $db->query('SELECT id, name, media_type FROM sources ORDER BY name ASC')->fetchAll();
 
 $statusMeta = [
-    'completed' => ['Completata', '#32d296'],
-    'failed'    => ['Fallita',    '#f0506e'],
-    'recording' => ['In corso',  '#f0506e'],
+    'completed' => ['Completata', 'var(--t-ok, #32d296)'],
+    'failed'    => ['Fallita',    'var(--t-err, #f0506e)'],
+    'recording' => ['In corso',  'var(--fm-accent)'],
 ];
 
 function fmQueryUrl(array $overrides): string {
@@ -155,7 +155,7 @@ include __DIR__ . '/includes/head.php';
         <tr><td colspan="11" class="uk-text-meta">Nessuna registrazione trovata con i filtri selezionati.</td></tr>
     <?php endif; ?>
     <?php foreach ($rows as $r):
-        [$statusLabel, $statusColor] = $statusMeta[$r['status']] ?? [$r['status'], '#999'];
+        [$statusLabel, $statusColor] = $statusMeta[$r['status']] ?? [$r['status'], 'var(--t-muted, #999)'];
         $clips = $counts[$r['id']]['clips'] ?? 0;
         $markerCnt = $counts[$r['id']]['markers'] ?? 0;
         $sizeBytes = fmRecordingSize($r);
@@ -179,7 +179,7 @@ include __DIR__ . '/includes/head.php';
                 <?= fmH($r['source_name']) ?>
                 <span style="margin-left:6px;"><?= fmMediaTypeBadge($r['media_type'], false) ?></span>
                 <?php if (!empty($r['clock_origin'])): ?>
-                <span class="uk-badge" style="background:#fdf1e0;color:#b45309;font-size:9px;margin-left:4px;"
+                <span class="uk-badge" style="background:var(--t-clock-bg, #fdf1e0);color:var(--t-clock, #b45309);font-size:9px;margin-left:4px;"
                       uk-tooltip="Audio caricato a posteriori da un registratore CLOCK esterno">da CLOCK</span>
                 <?php endif; ?>
             </td>

@@ -2301,6 +2301,46 @@ EDIT rimosso dalla navbar (2026-07-26): TRIM/EDIT manuale in quarantena, vedi se
 - Cue: uk-button-default sfondo #1a1a1a bordo #444 testo #e0e0e0
 - Favicon: icons/fluxus-32.png, fluxus-64.png, fluxus-180.png
 
+## Temi dell'interfaccia (1.1.0, 2026-12-18)
+
+Tre temi, ognuno chiaro o scuro — Classico, Glass, Flat — sullo stesso
+impianto delle altre applicazioni della famiglia (un foglio sopra lo stile di
+sempre, gettoni in variabili, `data-tema` su `<html>`).
+
+- **Il Classico chiaro non si tocca, per costruzione.** `style.css` è rimasto
+  com'era. `temi.css` ridipinge solo sotto `html.fm-temato`, classe che
+  `tema.js` mette solo per gli altri cinque temi. Fuori c'è solo lo stile della
+  tendina del tema, che è nuova.
+- **Colori scritti nelle pagine**: diventano `var(--t-nome, colore)`. Nel
+  Classico chiaro `--t-nome` non è definita e vale il colore di sempre, lo
+  stesso valore di prima; gli altri temi la definiscono. Così non servono
+  confronti a foto per sapere che la grafica di sempre è rimasta uguale.
+- **La scelta sta nel browser** (`localStorage`, chiave
+  `fluxus-tema:<istanza>`): Fluxus non ha utenti, e una scelta salvata sul
+  server varrebbe per tutti. Con una chiave per istanza il collaudo e la
+  produzione sulla stessa macchina non si scambiano il tema.
+- **`tema.js` nel `<head>`**, dopo i fogli e prima del `<body>`: scrive il
+  tema prima del disegno, niente lampo del tema sbagliato.
+- **Il vetro della barra in alto sta in un `::before`**: un `backdrop-filter`
+  dentro un altro non sfoca niente, e la tendina del tema sta dentro la barra.
+  La barra ha `z-index: 2` perché la barra di sistema, anche lei di vetro,
+  non le passi sopra.
+- **La regola dei link è dentro `:where()`**: senza, peserebbe più di
+  `.uk-button-danger` e i pulsanti fatti con `<a>` prenderebbero il colore dei
+  link.
+- **Caselle di spunta**: il tema ridipinge solo quelle vuote, così lo stato
+  "spuntato" tiene il suo colore.
+- **Il Flat è il Glass con gli effetti spenti**: stessi gettoni, con pannelli
+  pieni e `--t-blur: none`. Non è un terzo foglio da tenere allineato.
+- **Il rosso della registrazione** (#f0506e) è lo stesso in tutti i temi: nel
+  Glass e nel Flat i pulsanti principali sono scuri (o chiari, nello scuro),
+  così il rosso vuol dire solo "sta registrando".
+- **Esclusi**: gli editor della forma d'onda (`head_dark.php` non carica
+  né il foglio né lo script, e `$fmSenzaTema` toglie l'icona), i lettori
+  video (fondo nero), e il vetro sopra ciò che si muove.
+- `color-mix()` per le tinte leggere di badge e avvisi: un colore per ruolo
+  invece di tre.
+
 ## Dipendenze dell'interfaccia (0.2.0, 2026-07-31)
 
 Fino alla 0.1.0 ogni pagina chiedeva sei file a tre CDN diverse: stile,

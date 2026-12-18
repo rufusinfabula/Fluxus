@@ -22,7 +22,7 @@ $webBase = rtrim(FM_WEB_BASE, '/');
 $pageTitle = 'Login';
 ?>
 <!doctype html>
-<html>
+<html data-tema-istanza="<?= fmH(FM_INSTANCE) ?>">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -33,6 +33,10 @@ $pageTitle = 'Login';
 <?php // Dipendenze servite da Fluxus, non da CDN: vedi includes/head.php. ?>
 <link rel="stylesheet" href="<?= $webBase ?>/assets/vendor/uikit-3.21.6.min.css">
 <link rel="stylesheet" href="<?= $webBase ?>/assets/style.css">
+<?php // Temi dell'interfaccia (1.1): il foglio ridipinge solo sotto .fm-temato,
+      // lo script sceglie il tema prima che la pagina si disegni. ?>
+<link rel="stylesheet" href="<?= $webBase ?>/assets/temi.css?v=<?= fmH(FM_VERSION) ?>">
+<script src="<?= $webBase ?>/assets/tema.js?v=<?= fmH(FM_VERSION) ?>"></script>
 </head>
 <body class="uk-background-muted">
 <div class="uk-flex uk-flex-center uk-flex-middle fm-login-wrap">

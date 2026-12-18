@@ -12,7 +12,7 @@ $fmSessWebBase = rtrim(FM_WEB_BASE, '/');
 ?>
 <div id="fm-session-modal" uk-modal="bg-close: false; esc-close: false">
     <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
-        <h3 class="uk-modal-title" style="color:#f0506e;">Sessione scaduta</h3>
+        <h3 class="uk-modal-title" style="color:var(--t-err, #f0506e);">Sessione scaduta</h3>
 
         <div class="uk-alert-danger" uk-alert>
             <p class="uk-margin-remove"><strong id="fm-session-lost">Il marker NON è stato salvato.</strong></p>

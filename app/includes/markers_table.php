@@ -7,7 +7,7 @@ $fmWebBase = rtrim(FM_WEB_BASE, '/');
 $fmIsVideo = ($recording['media_type'] ?? 'audio') === 'video';
 $fmCuePlaySvg = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>';
 ?>
-<h3 class="uk-margin-remove-bottom uk-flex uk-flex-middle" style="gap:8px;font-size:22px;font-weight:600;color:#333;">
+<h3 class="uk-margin-remove-bottom uk-flex uk-flex-middle" style="gap:8px;font-size:22px;font-weight:600;color:var(--t-ink, #333);">
     <span uk-icon="icon: bookmark; ratio: 1.1"></span> Marker <span class="uk-text-meta" style="font-size:16px;font-weight:400;">(<?= count($markers) ?>)</span>
 </h3>
 <div class="uk-overflow-auto">

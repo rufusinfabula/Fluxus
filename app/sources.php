@@ -156,14 +156,14 @@ include __DIR__ . '/includes/head.php';
         // Tinta di riga: colore accento della sua etichetta media_type, appena percettibile.
         // Lo stesso colore, a piena opacità, va sul bordo sinistro della riga (vedi $rowAccent).
         $rowTint = $isClock ? 'rgba(180,83,9,.08)' : ($isVideo ? 'rgba(168,85,201,.08)' : 'rgba(30,135,240,.08)');
-        $rowAccent = $isClock ? '#b45309' : ($isVideo ? '#a855c9' : '#1e87f0');
+        $rowAccent = $isClock ? 'var(--t-clock, #b45309)' : ($isVideo ? 'var(--t-video, #a855c9)' : 'var(--t-audio, #1e87f0)');
     ?>
         <tr style="background:<?= $rowTint ?>;">
             <td style="padding-left:10px;box-shadow:inset 3px 0 0 <?= $rowAccent ?>;">
                 <span style="margin-right:6px;"><?= fmMediaTypeBadge($s['media_type'], false) ?></span>
                 <strong><?= fmH($s['name']) ?></strong>
             </td>
-            <td class="uk-text-truncate fm-mono" style="max-width:320px;font-size:12px;color:#666;">
+            <td class="uk-text-truncate fm-mono" style="max-width:320px;font-size:12px;color:var(--t-ink2, #666);">
                 <?php if ($s['type'] === 'rtmp-push'): ?>
                     rtmp://<?= fmH($localIp) ?>:<?= fmH(FM_RTMP_PORT) ?>/<?= (int)$s['id'] ?>
                 <?php elseif ($isClock): ?>
@@ -173,7 +173,7 @@ include __DIR__ . '/includes/head.php';
                 <?php endif; ?>
             </td>
             <td><?php if ($s['file_prefix']): ?><span class="fm-prefix-chip"><?= fmH($s['file_prefix']) ?></span><?php else: ?><span class="uk-text-meta">—</span><?php endif; ?></td>
-            <td class="fm-mono" style="font-size:12px;color:#666;">
+            <td class="fm-mono" style="font-size:12px;color:var(--t-ink2, #666);">
                 <?php if ($isClock): ?>
                     <span class="uk-text-meta">—</span>
                 <?php elseif (!$isVideo): ?>
@@ -378,7 +378,7 @@ include __DIR__ . '/includes/head.php';
 
                 <div class="uk-width-1-1">
                     <details style="margin-top:4px;">
-                        <summary style="cursor:pointer;font-size:12px;color:#999;">Avanzate</summary>
+                        <summary style="cursor:pointer;font-size:12px;color:var(--t-muted, #999);">Avanzate</summary>
                         <div style="margin-top:8px;">
                             <label class="uk-form-label">Opzioni extra ffmpeg (opzionale)</label>
                             <input class="uk-input uk-form-small fm-mono" type="text" name="extra_opts" id="fm-f-extra-opts" placeholder="es. -threads 3">
@@ -632,11 +632,11 @@ include __DIR__ . '/includes/head.php';
         }).then(function (r) { return r.json(); })
           .then(function (d) {
               if (d.ok) {
-                  result.innerHTML = '<span style="color:#32d296;">&#10003; ' + (d.summary || 'OK') + '</span>';
+                  result.innerHTML = '<span style="color:var(--t-ok, #32d296);">&#10003; ' + (d.summary || 'OK') + '</span>';
               } else {
-                  result.innerHTML = '<span style="color:#f0506e;">&#10007; ' + (d.error || 'errore') + '</span>';
+                  result.innerHTML = '<span style="color:var(--t-err, #f0506e);">&#10007; ' + (d.error || 'errore') + '</span>';
               }
-          }).catch(function () { result.innerHTML = '<span style="color:#f0506e;">errore di rete</span>'; });
+          }).catch(function () { result.innerHTML = '<span style="color:var(--t-err, #f0506e);">errore di rete</span>'; });
     };
 
     setMode('pull');

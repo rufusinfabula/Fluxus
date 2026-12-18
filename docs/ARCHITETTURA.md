@@ -131,7 +131,9 @@ Codice (webroot):
               validate_oncalendar.php volume_order.php volume_enable.php
               trim.php            ← in quarantena
   db/schema.sql
-  assets/style.css
+  assets/style.css     ← la grafica di sempre (Classico chiaro)
+  assets/temi.css      ← gli altri cinque temi (1.1), solo sotto .fm-temato
+  assets/tema.js       ← sceglie il tema prima del disegno, lo ricorda nel browser
   assets/vendor/       ← UIkit, hls.js, wavesurfer, il font della firma
   icons/
 ```

@@ -41,6 +41,27 @@ $fmNavItems = [
                     <div class="uk-text-meta fm-clock-tz" id="fm-clock-tz"></div>
                 </div>
             </li>
+            <?php if (empty($fmSenzaTema)): ?>
+            <?php /* Tema dell'interfaccia (1.1): la scelta resta in questo
+                     browser, vedi assets/tema.js. Tema e luce sono due scelte
+                     indipendenti. */ ?>
+            <li>
+                <a href="#" class="fm-tema-btn" data-tema-nome aria-label="Tema" uk-tooltip="title: Tema; pos: bottom">
+                    <svg class="fm-tema-ico" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor"/></svg>
+                </a>
+                <div class="fm-tema-menu" uk-dropdown="mode: click; pos: bottom-right; offset: 4">
+                    <div class="fm-tema-titolo">Tema</div>
+                    <button type="button" class="fm-tema-voce" data-tema-scelta="classico" aria-pressed="false"><span class="fm-tema-pallino"></span><span class="fm-tema-testo"><b>Classico</b><small>La grafica di sempre</small></span></button>
+                    <button type="button" class="fm-tema-voce" data-tema-scelta="glass" aria-pressed="false"><span class="fm-tema-pallino"></span><span class="fm-tema-testo"><b>Glass</b><small>Vetro, luci e trasparenze</small></span></button>
+                    <button type="button" class="fm-tema-voce" data-tema-scelta="flat" aria-pressed="false"><span class="fm-tema-pallino"></span><span class="fm-tema-testo"><b>Flat</b><small>Le forme del Glass, senza vetro</small></span></button>
+                    <div class="fm-tema-titolo fm-tema-titolo-luce">Luce</div>
+                    <div class="fm-tema-luce">
+                        <button type="button" data-luce-scelta="chiaro" aria-pressed="false">Chiaro</button>
+                        <button type="button" data-luce-scelta="scuro" aria-pressed="false">Scuro</button>
+                    </div>
+                </div>
+            </li>
+            <?php endif; ?>
             <li>
                 <a href="<?= $fmWebBase ?>/settings.php" uk-icon="icon: settings" uk-tooltip="title: Impostazioni; pos: bottom"></a>
             </li>
@@ -122,9 +143,9 @@ $fmNavItems = [
     }
 
     function thresholdColor(pct) {
-        if (pct > 85) return '#f0506e';
-        if (pct > 70) return '#faa05a';
-        return '#32d296';
+        if (pct > 85) return 'var(--t-err, #f0506e)';
+        if (pct > 70) return 'var(--t-warn, #faa05a)';
+        return 'var(--t-ok, #32d296)';
     }
 
     function setBar(id, pct) {
@@ -255,10 +276,10 @@ $fmNavItems = [
                     (d.mem_used_mb / 1024).toFixed(1) + '/' + (d.mem_total_mb / 1024).toFixed(1) + ' GB';
                 renderVolumes(d.volumes);
                 lastUpdate = Date.now();
-                document.getElementById('fm-fresh-dot').style.background = '#32d296';
+                document.getElementById('fm-fresh-dot').style.background = 'var(--t-ok, #32d296)';
             })
             .catch(function () {
-                document.getElementById('fm-fresh-dot').style.background = '#f0506e';
+                document.getElementById('fm-fresh-dot').style.background = 'var(--t-err, #f0506e)';
             });
     }
 
