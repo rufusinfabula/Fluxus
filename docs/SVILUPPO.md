@@ -55,10 +55,10 @@ aggiorna, perché l'installer copia da lì.
 ## 3. Versioni e branch
 
 ```
-dev   ──●──●──●──●──●──●──●──●──►   lavoro (oggi verso la 1.2.0)
-              │        │
-              0.4      1.0          versioni stabili: da qui si installa
-           v0.4.16   v1.0.1         (tag fissi su ogni versione)
+dev   ──●──●──●──●──●──●──●──●──●──►   lavoro (oggi verso la 1.2.0)
+              │        │     │
+              0.4      1.0   1.1      versioni stabili: da qui si installa
+           v0.4.16  v1.0.1 v1.1.0     (tag fissi su ogni versione)
 ```
 
 - **Si lavora solo su `dev`.** `VERSION` sale una versione dopo l'altra —
