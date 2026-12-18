@@ -23,6 +23,11 @@ nessuna fase copre.
 
 ---
 
+## 1.0.2 — in lavorazione su `dev`
+
+Non ancora rilasciata: qui si raccoglie ciò che cambia dopo la 1.0.1. La
+versione stabile è la 1.0.1, sul branch `1.0`.
+
 ## 1.0.1
 
 **Database protetto.** La cartella del database diventa `2770` e il database
