@@ -23,6 +23,12 @@ nessuna fase copre.
 
 ---
 
+## 1.2.0 — in lavorazione su `dev`
+
+Non ancora rilasciata. La 1.2 porterà lo scaricamento di più registrazioni
+insieme, con o senza i loro cue, in un unico ZIP diviso in cartelle: vedi la
+[roadmap](ROADMAP.md).
+
 ## 1.1.0
 
 **La nuova veste grafica** (2026-12-18). Tre temi dell'interfaccia — Classico,
