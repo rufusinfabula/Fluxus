@@ -23,15 +23,14 @@ nessuna fase copre.
 
 ---
 
-## 1.1.0 — in lavorazione su `dev`
+## 1.1.0
 
-Non ancora rilasciata. La 1.1 cambia la veste grafica: tre temi
-dell'interfaccia — Classico, Glass e Flat — ognuno in versione chiara e scura,
-scelti da un'icona nella barra in alto e ricordati dal browser. Il Classico
-chiaro, la grafica di sempre, resta quello di partenza. La versione stabile è
-la 1.0.1, sul branch `1.0`.
+**La nuova veste grafica** (2026-12-18). Tre temi dell'interfaccia — Classico,
+Glass e Flat — ognuno in versione chiara e scura, scelti da un'icona nella
+barra in alto e ricordati dal browser. Il Classico chiaro, la grafica di
+sempre, resta quello di partenza.
 
-**Temi dell'interfaccia — prima stesura.** Nella barra in alto, accanto
+**Temi dell'interfaccia.** Nella barra in alto, accanto
 all'ingranaggio, un'icona a mezzaluna apre la tendina del tema: *Classico*,
 *Glass*, *Flat*, e sotto *Chiaro* / *Scuro*. Le due scelte sono indipendenti,
 il cambio è immediato e resta in questo browser (`localStorage`, una chiave per
@@ -51,8 +50,8 @@ scambiano il tema). Niente sul server, nessuna migrazione.
   video su fondo nero, gli editor della forma d'onda (senza selettore).
 
 Provato sul collaudo: tutte le pagine rispondono senza errori, il selettore
-c'è dove deve (non nell'accesso e negli editor). **Non ancora guardato a
-occhio** nei sei temi, pagina per pagina: è il passo successivo.
+c'è dove deve (non nell'accesso e negli editor), e i sei temi sono stati
+guardati pagina per pagina da chi mantiene il progetto, senza osservazioni.
 
 ## 1.0.1
 

@@ -143,7 +143,7 @@ da GitHub* delle [note tecniche](NOTE-TECNICHE.md).
 
 ---
 
-## 1.1 — Veste grafica
+## 1.1 — Veste grafica — `1.1.0`, fatta il 2026-12-18
 
 Tre temi dell'interfaccia, ognuno in versione **chiara e scura**:
 
@@ -166,19 +166,31 @@ Decisioni (2026-12-18):
 - Il **rosso di Fluxus** resta il colore della registrazione (REC, STOP,
   registrazione in corso).
 
-In ordine:
+Com'è stata fatta:
 
-1. **Preparazione, senza cambiamenti visibili**: gli stili scritti dentro le
-   pagine passano in classi, i colori di `style.css` in variabili. Il
-   Classico chiaro deve restare identico al pixel: si confrontano le foto delle
-   pagine prima e dopo.
-2. **Selettore del tema** nella barra in alto e foglio del Glass, con il Flat
-   dentro (lo stesso foglio con gli effetti spenti).
-3. **Classico scuro.**
-4. **Pagina per pagina**, ognuna provata nei sei temi. Eccezioni da decidere
-   caso per caso: editor della forma d'onda, anteprima video (pannelli pieni
-   sopra ciò che si muove).
-5. Documentazione: manuale, note tecniche, CHANGELOG.
+- ~~**Classico chiaro invariato**~~ — `style.css` non è stato toccato; i colori
+  scritti nelle pagine sono diventati `var(--t-…, colore di sempre)`, che nel
+  Classico chiaro valgono il colore di prima. Per costruzione, non per
+  confronto a foto.
+- ~~**Selettore del tema**~~ — la mezzaluna nella barra in alto, `tema.js`.
+- ~~**Glass, Flat, Classico scuro**~~ — `temi.css`, un foglio solo con i
+  gettoni `--t-*`; il Flat è il Glass con gli effetti spenti.
+- ~~**Pagina per pagina**~~ — guardate nei sei temi sul collaudo. Esclusi
+  per scelta: gli editor della forma d'onda e il vetro sopra i video.
+- ~~**Documentazione**~~ — manuale, note tecniche, architettura, CHANGELOG.
+
+---
+
+## 1.2 — Scaricare più registrazioni insieme
+
+Richiesta del 2026-12-18. Dalla lista *Registrazioni* si selezionano più
+registrazioni e si sceglie se scaricare **solo le registrazioni** o **anche
+tutti i loro cue**. Arriva un unico **ZIP diviso in cartelle**, scaricato dal
+browser che ha fatto la richiesta.
+
+Da decidere prima del codice: nomi delle cartelle, registrazioni a segmenti,
+registrazioni molto grandi (ZIP composto al volo o preparato su disco), spazio
+libero, tempi.
 
 ---
 
